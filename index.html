@@ -127,6 +127,29 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .chk { display: inline-flex; align-items: center; gap: 8px; height: 44px; font-weight: 500; font-size: 15px; cursor: pointer; }
 .chk input { width: 20px; height: 20px; accent-color: var(--accent); }
+.btn svg.ln { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.fs-on { overflow: hidden; }
+.board-col.fs {
+  position: fixed; inset: 0; z-index: 50; background: var(--bg); gap: 10px; overflow: auto;
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+}
+.board-col.fs .drill-head .eyebrow, .board-col.fs .purpose, .board-col.fs .legend { display: none; }
+.board-col.fs h2 { font-size: 22px; }
+.board-col.fs .board { flex: 1 1 auto; min-height: 180px; display: flex; padding: 4px; }
+.board-col.fs #rink { flex: 1; min-width: 0; width: auto; height: auto; max-height: none; align-self: stretch; }
+.board-col.fs .caption { min-height: 0; flex: none; }
+.board-col.fs .drill-head, .board-col.fs .controls, .board-col.fs #scrub { flex: none; }
+.board-col.fs .caption .n { font-size: 34px; }
+.board-col.fs .caption p { font-size: 17px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .board-col.fs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 36%); grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: 14px; row-gap: 8px; }
+  .board-col.fs .board { grid-column: 1; grid-row: 1 / -1; min-height: 0; }
+  .board-col.fs .drill-head { grid-column: 2; grid-row: 1; }
+  .board-col.fs .caption { grid-column: 2; grid-row: 2; align-content: start; overflow: auto; }
+  .board-col.fs .controls { grid-column: 2; grid-row: 3; }
+  .board-col.fs #scrub { grid-column: 2; grid-row: 4; }
+  .board-col.fs .chk, .board-col.fs .seg { display: none; }
+}
 #scrub { width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px; }
@@ -247,6 +270,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter
           <button type="button" id="sp-norm" aria-pressed="true">Normal</button>
         </div>
         <label class="chk" for="routes"><input type="checkbox" id="routes" checked>Show routes</label>
+        <button class="btn" id="fs" type="button" aria-pressed="false"><svg class="ln" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span id="fs-tx">Full screen</span></button>
       </div>
       <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub through the drill">
       <ul class="legend" aria-label="Diagram key">
@@ -887,6 +911,21 @@ if (typeof document !== "undefined") (function () {
     else if (e.key === "ArrowRight") nextStep();
     else if (e.key === "ArrowLeft") prevStep();
   });
+
+  const col = document.querySelector(".board-col");
+  function setFs(on) {
+    col.classList.toggle("fs", on);
+    document.body.classList.toggle("fs-on", on);
+    $("fs-tx").textContent = on ? "Exit full screen" : "Full screen";
+    $("fs").setAttribute("aria-pressed", on ? "true" : "false");
+    try {
+      if (on && col.requestFullscreen && !document.fullscreenElement) { const r = col.requestFullscreen(); if (r && r.catch) r.catch(() => {}); }
+      else if (!on && document.fullscreenElement && document.exitFullscreen) { const r = document.exitFullscreen(); if (r && r.catch) r.catch(() => {}); }
+    } catch (e) {}
+  }
+  $("fs").addEventListener("click", () => setFs(!col.classList.contains("fs")));
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && col.classList.contains("fs")) setFs(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && col.classList.contains("fs")) setFs(false); });
 
   function fromHash() {
     let h = ""; try { h = location.hash.replace("#", ""); } catch (e) {}

@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cycle &amp; Cutback Practice</title>
+<meta name="description" content="Four animated hockey drills: low cycle, seam attack, half-wall escape and down-low cutbacks.">
+<meta property="og:title" content="Cycle &amp; Cutback Practice">
+<meta property="og:description" content="Four animated hockey drills. Tap a drill and press Play.">
+<meta property="og:image" content="https://alexterry12.github.io/cycle-cutback-practice/thumbnail.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cycle &amp; Cutback Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: practice plan strip across the top (four drills sized by their minutes),
+   then the coach's board (animated rink) beside the talking points. One column on a phone. */
+:root {
+  /* Bulldogs black and gold. Forwards wear black with gold numbers, defenders steel. */
+  --bg: #ecebe7; --surface: #f8f7f4; --ink: #14120d; --muted: #5a564c; --rule: #cfccc2;
+  --ice: #fdfefe; --boards: #1b1a16; --line-red: #c9203a; --line-blue: #2458a6; --crease: #d6ebf8;
+  --fwd: #14120d; --fwd-text: #f5b41a; --def: #4f6b85; --def-text: #ffffff;
+  --puck: #0b0b0b; --puck-halo: #f5b41a;
+  --accent: #f5b41a; --accent-ink: #14120d; --accent-text: #7a5800;
+  --sel-bg: #14120d; --sel-fg: #f5b41a;
+  --band-bg: #100f0c; --band-fg: #f5b41a; --band-sub: #d6cfbd;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0c0a; --surface: #17150f; --ink: #f1eee6; --muted: #a8a293; --rule: #353126;
+    --ice: #1a1e21; --boards: #a39d8c; --line-red: #e45c70; --line-blue: #5b8fe0; --crease: #22343f;
+    --fwd: #f5b41a; --fwd-text: #14120d; --def: #9fb6cb; --def-text: #10161c;
+    --puck: #0b0b0b; --puck-halo: #ffffff;
+    --accent: #f5b41a; --accent-ink: #14120d; --accent-text: #f5b41a;
+    --sel-bg: #f5b41a; --sel-fg: #14120d; --band-bg: #000000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0c0a; --surface: #17150f; --ink: #f1eee6; --muted: #a8a293; --rule: #353126;
+  --ice: #1a1e21; --boards: #a39d8c; --line-red: #e45c70; --line-blue: #5b8fe0; --crease: #22343f;
+  --fwd: #f5b41a; --fwd-text: #14120d; --def: #9fb6cb; --def-text: #10161c;
+  --puck: #0b0b0b; --puck-halo: #ffffff;
+  --accent: #f5b41a; --accent-ink: #14120d; --accent-text: #f5b41a;
+  --sel-bg: #f5b41a; --sel-fg: #14120d; --band-bg: #000000;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+
+.band {
+  background: var(--band-bg); color: var(--band-sub); border-bottom: 4px solid var(--band-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 22px); padding-bottom: 22px;
+}
+.band .top {
+  max-width: 1220px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center;
+}
+.crest { display: block; width: 104px; height: 104px; border-radius: 50%; }
+@media (max-width: 560px) { .band .top { gap: 12px; align-items: start; } .crest { width: 60px; height: 60px; } }
+.band .eyebrow { color: var(--band-sub); }
+.band h1 { color: var(--band-fg); }
+.band .lede { color: var(--band-sub); }
+.page {
+  max-width: 1220px; margin: 0 auto; padding-block: 22px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px;
+}
+.eyebrow { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+.lede { max-width: 66ch; color: var(--muted); font-size: 17px; }
+
+/* plan strip */
+.plan { display: flex; gap: 6px; }
+.plan button {
+  flex: var(--m) 1 0; min-width: 0; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px 11px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.plan .clock { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--muted); }
+.plan .nm { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.12; }
+.plan .min { font-size: 14px; color: var(--muted); }
+.plan button[aria-selected="true"] { background: var(--sel-bg); border-color: var(--sel-bg); color: var(--sel-fg); }
+.plan button[aria-selected="true"] .clock, .plan button[aria-selected="true"] .min { color: inherit; opacity: .72; }
+@media (max-width: 720px) { .plan { display: grid; grid-template-columns: 1fr 1fr; } .plan button:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* main */
+.drill { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 30px; align-items: start; }
+@media (max-width: 920px) { .drill { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
+.board-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.drill-head { display: flex; flex-direction: column; gap: 2px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4.4vw, 38px); line-height: 1.05; text-wrap: balance; }
+.purpose { color: var(--muted); font-size: 17px; }
+
+.board { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 8px; }
+#rink { display: block; width: 100%; height: auto; max-height: 74vh; }
+
+.caption { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; min-height: 5.6em; }
+.caption .n { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: .95; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.caption p { font-size: 18px; line-height: 1.36; font-weight: 500; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+  height: 46px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface);
+  font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+}
+.btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); min-width: 118px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { height: 44px; padding: 0 13px; border: 0; background: var(--surface); font-weight: 600; font-size: 15px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chk { display: inline-flex; align-items: center; gap: 8px; height: 44px; font-weight: 500; font-size: 15px; cursor: pointer; }
+.chk input { width: 20px; height: 20px; accent-color: var(--accent); }
+#scrub { width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px; }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { width: 40px; height: 16px; flex: none; }
+.legend svg.tk { width: 18px; height: 18px; }
+.legend .s { stroke: var(--fwd); fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.legend .f { fill: var(--fwd); }
+.legend .d { fill: var(--def); }
+
+/* notes */
+.notes { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.say { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px 18px; }
+.say p { font-size: 18px; line-height: 1.5; max-width: 62ch; }
+.seq { display: flex; flex-direction: column; gap: 2px; }
+.seq button {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px;
+  background: none; border: 0; border-radius: 6px; padding: 8px 10px; cursor: pointer; color: var(--muted); font-size: 16px; line-height: 1.4;
+}
+.seq .sn { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.seq button[aria-current="step"] { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.seq button[aria-current="step"] .sn { color: var(--accent-text); }
+.more { border-top: 1px solid var(--rule); }
+.more summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 14px 0; font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; width: 18px; text-align: center; font-size: 24px; line-height: 1; color: var(--accent-text); }
+.more[open] summary::before { content: "\2013"; }
+.more .cols { padding-block: 6px 4px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 26px; }
+.cols section { min-width: 0; }
+.pts { display: flex; flex-direction: column; gap: 7px; }
+.pts li { position: relative; padding-left: 16px; }
+.pts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 2px; background: var(--muted); }
+.dfit h3 { color: var(--def); }
+.dfit .pts li::before { background: var(--def); }
+.vids { display: flex; flex-direction: column; gap: 10px; }
+.vids a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.vids .by { display: block; color: var(--muted); font-size: 14px; }
+.foot { border-top: 1px solid var(--rule); padding-top: 16px; color: var(--muted); font-size: 14px; max-width: 80ch; }
+
+/* rink drawing (units are tenths of a foot) */
+.ice { fill: var(--ice); }
+.boards { fill: none; stroke: var(--boards); stroke-width: 8; }
+.l-red { stroke: var(--line-red); fill: none; }
+.l-blue { fill: var(--line-blue); }
+.dot { fill: var(--line-red); }
+.crease { fill: var(--crease); stroke: var(--line-red); stroke-width: 2; }
+.net { fill: none; stroke: var(--boards); stroke-width: 3.2; }
+.zone { fill: var(--accent); fill-opacity: .1; stroke: var(--accent-text); stroke-width: 2.6; stroke-dasharray: 14 9; }
+.rlabel { font-family: var(--font-display); font-weight: 600; font-size: 21px; letter-spacing: .14em; fill: var(--muted); text-anchor: middle; }
+.tok text { font-family: var(--font-display); font-weight: 700; font-size: 25px; text-anchor: middle; }
+.tF circle { fill: var(--fwd); stroke: var(--ice); stroke-width: 2.5; }
+.tF text { fill: var(--fwd-text); }
+.tD rect { fill: var(--def); stroke: var(--ice); stroke-width: 2.5; }
+.tD text { fill: var(--def-text); }
+.tG rect { fill: var(--ice); stroke: var(--boards); stroke-width: 3; }
+.tG text, .tC text { fill: var(--ink); }
+.tC circle { fill: var(--ice); stroke: var(--muted); stroke-width: 3; stroke-dasharray: 7 5; }
+.q { fill: var(--fwd); opacity: .2; }
+.puck .halo { fill: var(--puck-halo); opacity: .8; }
+.puck .core { fill: var(--puck); }
+.routes { transition: opacity .25s; }
+.routes.future { opacity: .14; }
+.routes path { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.k-F path, .k-P path { stroke: var(--fwd); }
+.k-F polygon, .k-P polygon { fill: var(--fwd); }
+.k-D path { stroke: var(--def); stroke-width: 2.8; }
+.k-D polygon { fill: var(--def); }
+.routes .dash { stroke-dasharray: 13 10; }
+.k-O path { stroke: var(--muted); }
+.k-O polygon { fill: var(--muted); }
+.tag circle { fill: var(--ice); stroke: var(--ink); stroke-width: 2; }
+.tag text { font-family: var(--font-display); font-weight: 700; font-size: 21px; fill: var(--ink); text-anchor: middle; }
+#rink.routes-off .routes { display: none; }
+.callout.off { display: none; }
+.k-O.only-hot { display: none; }
+.k-O.only-hot.hot { display: inline; }
+.callout rect { fill: var(--accent); stroke: var(--boards); stroke-width: 2.5; }
+.callout text { font-family: var(--font-display); font-weight: 700; font-size: 31px; letter-spacing: .05em; fill: var(--accent-ink); text-anchor: middle; }
+.callout line { stroke: var(--accent-text); stroke-width: 3; }
+.callout.flash rect, .callout.flash text, .k-O.hot { animation: co-blink .55s ease-in-out infinite; }
+.k-O.hot path { stroke: var(--accent-text); stroke-width: 5.5; }
+.k-O.hot polygon { fill: var(--accent-text); }
+@keyframes co-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .callout.flash rect, .callout.flash text, .k-O.hot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .routes { transition: none; } }
+</style>
+
+<div class="band">
+  <header class="top">
+    <img class="crest" alt="Antigonish Sr Bulldogs crest" width="104" height="104" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAABAKADAAQAAAABAAABAAAAAAD/4QnSaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLwA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/PiA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgcGhvdG9zaG9wOkluc3RydWN0aW9ucz0iRkJNRDBhMDAwYTY1MDIwMDAwYzMxZjAwMDBmNDQzMDAwMDNlNTIwMDAwY2Y3MjAwMDA0YmEyMDAwMDM2ZTMwMDAwMzRlOTAwMDA4NGY3MDAwMGM4MGEwMTAwYjQ1MzAxMDAiLz4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8P3hwYWNrZXQgZW5kPSJ3Ij8+AP/tAK5QaG90b3Nob3AgMy4wADhCSU0EBAAAAAAAdhwBWgADGyVHHAIAAAIAAhwCKABiRkJNRDBhMDAwYTY1MDIwMDAwYzMxZjAwMDBmNDQzMDAwMDNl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">
+    <div class="top-text">
+    <p class="eyebrow">Antigonish Bulldogs Sr Hockey · one zone · about 40 minutes</p>
+    <h1>Cycle &amp; Cutback Practice</h1>
+    <p class="lede">Four drills, each one animated on the board. Pick a drill, walk the room through it one step at a time, then take it to the ice. Every drill fits inside one zone, so with a full sheet you can run the same drill at both ends and halve the lines.</p>
+    </div>
+  </header>
+</div>
+
+<div class="page">
+  <nav class="plan" id="plan" role="tablist" aria-label="Practice plan"></nav>
+
+  <main class="drill">
+    <section class="board-col" aria-label="Animated board">
+      <div class="drill-head">
+        <p class="eyebrow" id="d-tag"></p>
+        <h2 id="d-name"></h2>
+        <p class="purpose" id="d-purpose"></p>
+      </div>
+      <div class="board"><svg id="rink" role="img" aria-label="Animated rink diagram of the drill"></svg></div>
+      <div class="caption"><span class="n" id="cap-n">1</span><p id="cap"></p></div>
+      <div class="controls">
+        <button class="btn" id="prev" type="button" aria-label="Back one step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM14 2.5v11L6 8z"/></svg></button>
+        <button class="btn primary" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="play-ic" d="M4 2.2v11.6L13.5 8z"/></svg><span id="play-tx">Play</span></button>
+        <button class="btn" id="next" type="button">Next step<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM2 2.5v11L10 8z"/></svg></button>
+        <div class="seg" role="group" aria-label="Playback speed">
+          <button type="button" id="sp-slow" aria-pressed="false">Slow</button>
+          <button type="button" id="sp-norm" aria-pressed="true">Normal</button>
+        </div>
+        <label class="chk" for="routes"><input type="checkbox" id="routes" checked>Show routes</label>
+      </div>
+      <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub through the drill">
+      <ul class="legend" aria-label="Diagram key">
+        <li><svg class="tk" viewBox="0 0 18 18" aria-hidden="true"><circle class="f" cx="9" cy="9" r="8"/></svg>Forward</li>
+        <li><svg class="tk" viewBox="0 0 18 18" aria-hidden="true"><rect class="d" x="1.5" y="1.5" width="15" height="15" rx="3"/></svg>Defender</li>
+        <li><svg viewBox="0 0 40 16" aria-hidden="true"><path class="s" d="M2 8H33"/><path class="f" d="M38 8l-7-3.4v6.8z"/></svg>Skate</li>
+        <li><svg viewBox="0 0 40 16" aria-hidden="true"><path class="s" d="M2 8q3.5-7 7 0t7 0 7 0 7 0h3"/><path class="f" d="M38 8l-7-3.4v6.8z"/></svg>Skate with puck</li>
+        <li><svg viewBox="0 0 40 16" aria-hidden="true"><path class="s" stroke-dasharray="5 4" d="M2 8H32"/><path class="f" d="M38 8l-7-3.4v6.8z"/></svg>Pass</li>
+        <li><svg viewBox="0 0 40 16" aria-hidden="true"><path class="s" d="M2 6H32M2 10H32"/><path class="f" d="M38 8l-7-4v8z"/></svg>Shot</li>
+      </ul>
+    </section>
+
+    <section class="notes" id="notes" aria-label="Coaching notes"></section>
+  </main>
+
+  <footer class="foot">Diagram timing is compressed so the room can see the whole pattern in a few seconds.</footer>
+</div>
+
+<script>
+/* ---------- drill data (positions in feet: x 0-85 across, y 0 = end boards, blue line at y 75) ---------- */
+const DRILLS = [
+{
+  id: "drill-1", name: "3-Man Low Cycle", short: "3-man low cycle", mins: 12, minsLabel: "12 min", tag: "Drill 1 · warm-up, continuous cycle",
+  purpose: "The low cycle from the Ontario Minor Hockey Association’s guide, with a change of sides behind the net.",
+  view: { x0: 0, x1: 85, y1: 51 }, T: 20, loopEnd: 17, slow: true, focusOnly: true,
+  steps: [
+    { t1: 3, text: "The cycle. F1 carries it up the wall and spot-passes it back down the boards. F2, in front of the net, jumps down to pick it up. F3, the high forward, comes down to the front of the net. F1 goes high." },
+    { t1: 6, text: "One whistle means change sides. F2 carries and spot-passes as usual. F3 swings out from the net-front and comes down onto the puck with speed." },
+    { t1: 10, text: "F3 keeps going, behind the net to the far corner. F1 slides across the front of the net with the puck. F2 swings across the top. Nobody stops." },
+    { t1: 13, text: "Same three spots on the new side. F3 carries up the far wall and spot-passes it down. F1 is the net-front man, F2 is high." },
+    { t1: 17, text: "Whistle again, and back they go. F1 behind the net, F2 across the front, F3 across the top. Everyone is back where they started." },
+    { t1: 20, text: "Two whistles: the puck goes to the front of the net for the shot." }
+  ],
+  actors: [
+    { id: "G", kind: "G", path: [[0,40.6,13.6],[6.5,40.6,13.6],[8.4,44.4,13.6],[13.5,44.4,13.6],[15.4,40.6,13.6],[17,40.6,13.6],[18.8,40.8,13.8],[20,41.5,14]] },
+    { id: "F3", kind: "F", path: [[0,44,42],[1,39.5,39.5],[2,37,33.5],[3,36.5,25.5],[3.8,31,24.5],[4.6,23,23.5],[5.2,16.5,21],[5.7,12.5,16.5],[6,12,13],[6.3,13.5,10],[6.7,19,7.5],[7.2,28,5.5],[8,42.5,4.5],[8.8,57,5.5],[9.3,66,8],[9.7,73,12],[10,78,16.5],[10.7,79.6,22],[11.5,80.2,29],[12.2,80.2,35],[12.6,77.5,39],[13,72,41.5],[14,62,43.5],[15,53,43.5],[16,47.5,43],[17,44,42],[18,39.5,39.5],[19,37.5,33.5],[20,37.5,28]] },
+    { id: "F2", kind: "F", path: [[0,36.5,25.5],[0.7,35.5,20.5],[1.5,33.5,19],[2,28,17.5],[2.4,19.5,15],[2.75,11.5,14],[3,7,16.5],[3.7,5.4,22],[4.5,4.8,29],[5.2,4.8,35],[5.6,7.5,39],[6,13,41.5],[7.2,25,43.5],[8.4,37,43.5],[9.6,46,41],[10.8,49.5,36],[12,49.5,30],[13,48.5,25.5],[14.3,45.5,22.5],[15.7,40,22.5],[17,36.5,25.5],[17.7,35.5,20.5],[18.5,33.5,19],[20,34.5,18]] },
+    { id: "F1", kind: "F", path: [[0,7,16.5],[0.7,5.4,22],[1.5,4.8,29],[2.2,4.8,35],[2.6,7.5,39],[3,13,41.5],[3.7,23,42.5],[4.4,31,40],[5.1,35.5,34],[6,36.5,25.5],[7.3,39.5,22.5],[8.7,45,22.5],[10,48.5,25.5],[10.8,54,24.5],[11.6,62,23.5],[12.2,68.5,21],[12.7,72.5,16.5],[13,73,13],[13.3,71.5,10],[13.7,66,7.5],[14.2,57,5.5],[15,42.5,4.5],[15.8,28,5.5],[16.3,19,8],[16.7,12,12],[17,7,16.5],[17.7,5.4,22],[18.5,4.8,29],[19.2,6,34],[20,9,37]] }
+  ],
+  puck: [
+    { t: 0, carry: "F1" },
+    { t: 2.2, to: "F2", via: [1.5, 27], dur: 0.7, kind: "pass" },
+    { t: 5.2, to: "F3", via: [1.5, 27], dur: 0.7, kind: "pass" },
+    { t: 12.2, to: "F1", via: [83.5, 27], dur: 0.7, kind: "pass" },
+    { t: 18.5, to: "F2", dur: 0.5, kind: "pass" },
+    { t: 19.0, to: [40.2, 11.2], dur: 0.3, kind: "shot" }
+  ],
+  labels: [{ x: 42.5, y: 49.3, text: "HIGH" }],
+  say: "Three forwards, three spots: one with the puck on the wall, one in front of the net, one high. Puck carrier, take it up the wall and spot-pass it back down the boards, then go high. Net-front man, that’s your puck, jump down and get it. High man, come down to the front of the net. One whistle, we change sides: whoever picks up the next one keeps going behind the net, net-front man slides across the front, the passer swings across the top, and it’s the same three spots over there. Two whistles, the puck goes to the net and we shoot.",
+  setup: [
+    "Three forwards in one corner, cycling the puck back down the boards.",
+    "One whistle: change sides. The next forward to pick up the spot pass takes it behind the net.",
+    "Two whistles: the pass goes to the net-front for a shot.",
+    "This is the opener. Start with no whistle at all, one side only, until the bank passes and the three spots are smooth.",
+    "Hold the two whistles longer as they get better. The longer they keep it, the more zone time they’re practising."
+  ],
+  cues: [
+    "Puck carrier: protect the puck and spot-pass it off the boards.",
+    "Net-front forward: read the cycle and jump down to pick up the spot.",
+    "High forward: rotate down to the front of the net.",
+    "On the change of sides, all three move the same way the puck is going: one behind the net, one across the front, one across the top.",
+    "Keep your feet moving. Nobody stands and waits for the puck to arrive."
+  ],
+  dfitTitle: "Adding defenders",
+  dfit: [
+    "Once the forwards have it with no defenders, add passive pressure.",
+    "Then add live defenders to make it a competitive, game-like drill.",
+    "Use your D pairs as those defenders. The change of sides is where they have to talk."
+  ],
+  harderTitle: "Why it keeps the puck in their end",
+  harder: [
+    "It creates confusion: defenders can’t set up on one attacker when assignments keep changing.",
+    "It creates constant pressure: the forwards move in a pattern centred on the net.",
+    "It buys time: the carrier always has a vacated area to move into until a chance opens up."
+  ],
+  vids: [
+    { url: "https://www.omha.net/news_article/show/509698-keep-the-puck-get-on-the-cycle-", title: "Keep the Puck. Get on the Cycle! (the source for the cycle)", by: "Ontario Minor Hockey Association" },
+    { url: "https://www.hockeyshare.com/drills/print/68278", title: "Cycle Introduction (a published drill with the behind-the-net option)", by: "HockeyShare" },
+    { v: "O6v4Y8Iv87c", t: 169, title: "Teaching the fundamentals of the cycle, Jay Woodcroft", by: "The Coaches Site" },
+    { v: "kWaketBZWrg", t: 124, title: "How to utilize the cycle in the offensive zone, with Billy Jaffe", by: "NESN" }
+  ]
+},
+{
+  id: "drill-2", name: "2-Man Corner Cycle & Seam Attack", short: "2-man cycle, seam attack", mins: 10, minsLabel: "10 min", tag: "Drill 2 · timing and deception",
+  purpose: "Timing between the puck carrier and the support forward.",
+  view: { x0: 0, x1: 62, y1: 86 }, T: 9,
+  steps: [
+    { t1: 2.4, text: "F1 goes first. Once he’s coming, coach dumps the puck straight into the corner boards and backs out. It stops dead and F1 skates onto it. F2 holds the middle lane and waits. Leaving early kills the timing." },
+    { t1: 4.6, text: "F1 picks it up and climbs the wall with D1 on their back. F2 now curls down through the circle toward the spot F1 just left." },
+    { t1: 5.6, text: "The cycle: F1 banks a soft pass back down the wall, flush on the boards, into that space. The moment it leaves the stick, F1 cuts for the seam." },
+    { t1: 7.9, text: "F2 picks it up and holds it. He takes it below the goal line like he’s going behind the net. D2 has to drop down off the front of the net to cut him off. D1 is still a stride behind F1." },
+    { t1: 9, text: "D2 is down low, so the front of the net is open. F2 pulls it back and puts it out front to F1. Stick on the ice, one-timer." }
+  ],
+  actors: [
+    { id: "C", kind: "C", path: [[0,22.1,22.6],[1.65,22.1,22.6],[2.3,26,31],[3.0,35,41],[3.8,45,50],[4.4,48,56],[9,48,56]] },
+    { id: "D1", kind: "D", path: [[0,27,19],[1.6,27,19],[2.4,16.5,17.5],[3.2,9.8,23.5],[3.9,8.6,30],[4.6,8.6,36],[5.4,11,33.5],[6.2,15.5,34.5],[7.0,22.5,32.5],[7.8,28.5,28.5],[8.4,31.5,25.5],[9,33.5,23.5]] },
+    { id: "D2", kind: "D", path: [[0,36,20],[5.8,36,20],[6.5,35,17],[7.2,33,12.5],[7.7,31,9.5],[8.1,30.5,9],[9,30.5,9.5]] },
+    { id: "G", kind: "G", path: [[0,42.5,13.8],[5.2,42.5,13.8],[6.8,40.6,13.2],[7.9,40.4,12.6],[8.4,41.8,14],[9,42,14]] },
+    { id: "F2", kind: "F", path: [[0,38,73],[1.2,36.5,63],[2.4,33,53],[3.2,26.5,44.5],[3.9,19.5,35.5],[4.6,13,26.5],[5.3,7.5,20],[5.8,8.5,15.5],[6.4,12,11.5],[7.0,17.5,8.8],[7.5,22,8],[7.9,24,9.5],[8.5,24.5,12],[9,25,13]] },
+    { id: "F1", kind: "F", path: [[0,8,73],[0.9,11.5,56],[1.7,12.5,36],[2.4,10.5,13.5],[3.0,6,20.5],[3.7,4.6,28],[4.6,4.6,36.5],[5.2,9.5,38.5],[6.0,19,36.5],[6.8,28,32],[7.5,33,27],[8.35,36.5,21.5],[9,38,19]] }
+  ],
+  puck: [
+    { t: 0, at: [20.2, 20.8] },
+    { t: 1.5, to: [8.45, 9.9], dur: 0.45, kind: "pass" },
+    { t: 2.4, carry: "F1" },
+    { t: 4.6, to: "F2", via: [1.5, 28], dur: 0.7, kind: "pass" },
+    { t: 7.9, to: "F1", dur: 0.45, kind: "pass" },
+    { t: 8.35, to: [41.3, 11.2], dur: 0.3, kind: "shot" }
+  ],
+  statics: [[8,78.5],[8,83.5],[38,78.5],[38,83.5]],
+  labels: [],
+  say: "F1, you go first. I dump the puck in the corner as you’re coming, so you skate onto it. Climb the wall and drag the defender up with you. F2, wait, then curl down into the spot F1 just left. F1 banks it back down the wall into that space and goes straight to the front of the net. F2 picks it up and holds it: take it below the goal line like you’re going behind the net. Make their defender drop down to stop you. When he does, the front of the net is open, so pull it back and put it out front to F1. If he doesn’t come down, keep going and wrap it.",
+  setup: [
+    "Two lines at the blue line: F1 on the boards, F2 in the middle lane. Coach stands inside the zone near the corner. F1 goes first, then coach dumps the puck straight at the boards so it hits and stops, and backs out of the way.",
+    "D1 starts low on the puck side and pressures the retrieval. D2 starts net-front.",
+    "Passive pressure for the first few reps, then active.",
+    "Switch corners halfway through."
+  ],
+  cues: [
+    "The cycle pass is soft and flush on the boards. You pass to the space, not to a stick.",
+    "F2 arrives late and with speed. Early means you’re standing still in the corner.",
+    "F1 drives the middle the instant the puck is gone. No drifting to the outside.",
+    "F2 holds it and sells the wraparound: head down the goal line, feet going, like he’s taking it behind the net. The pass goes when the defender drops, not before.",
+    "F1: beat your man to the front of the net and get there with your stick down."
+  ],
+  dfit: [
+    "Run your D pairs as D1 and D2, live.",
+    "D1: stay on the defensive side on the wall. When the puck is cycled, call it: stay with your check or switch.",
+    "D2: hold the net-front until the carrier turns toward the goal line, then close stick first.",
+    "Add a point man: F2 can go low to high, D walks the line and shoots through F1’s screen."
+  ],
+  harder: [
+    "Play it out 2v2 until a shot or a clear.",
+    "F2 has to read D2: if D2 takes away the pass, take it to the net.",
+    "Add a fake: F2 shows up the wall and cuts back before the pass.",
+    "Coach rims a second puck to the far corner after the shot. Same pair cycles again, tired."
+  ],
+  vids: [
+    { v: "wTz2xjSZSOg", t: 0, title: "Drill of the Week: cycling drill, cycle attacks", by: "Hockey Coach Vision" },
+    { v: "1uHE8dvTMDI", t: 378, title: "How to easily create more offense", by: "Weiss Tech Hockey (Jeremy Weiss)" },
+    { v: "O6v4Y8Iv87c", t: 169, title: "Teaching the fundamentals of the cycle, Jay Woodcroft", by: "The Coaches Site" }
+  ]
+},
+{
+  id: "drill-3", name: "Half-Wall Escape & Cutback", short: "Half-wall escape", mins: 10, minsLabel: "10 min", tag: "Drill 3 · wall play and the fake",
+  purpose: "Point-to-wall bump, drag the defender deep, cut back, fake to the point, then a pass straight across for the one-timer.",
+  view: { x0: 0, x1: 85, y1: 91 }, T: 9.9, focusOnly: true,
+  steps: [
+    { t1: 2.6, text: "LD, the point man, has the puck at the left point with D1 pressuring. F1 comes across from the middle of the ice to the wall, and LD bumps it down the boards to him." },
+    { t1: 5.3, text: "F1 takes it down the wall and keeps going, dragging D2 deep toward the corner. Then the cutback, toward the boards on the outside edge. D2 is low, and D1 has dropped just inside the top of the circle." },
+    { t1: 8.1, text: "F1 comes straight back up the wall, tight to the boards, and D1 steps toward him. F1 fakes the pass up the boards to LD, who steps in off the point with his stick down to sell it. D1 turns to the boards to cut it off. That’s the moment: F1 makes a quick cut to the middle and has all that ice, with D1 left on the wall. D2 chases from below." },
+    { t1: 9.9, text: "From the middle, F1 puts it straight across the ice. F2 arrives as the pass does and one-times it. F1 goes to the net for the rebound." }
+  ],
+  actors: [
+    { id: "D1", kind: "D", path: [[0,16,62],[0.9,12.5,66.5],[1.8,12,58],[2.8,13.5,51],[3.8,16.5,45],[4.6,17,42],[5.3,15,40.5],[5.9,12.5,40],[6.6,8.5,42],[7.1,7.5,43],[7.8,10,42],[8.3,14,40.5],[9.9,22,38]] },
+    { id: "D2", kind: "D", path: [[0,19,30.5],[2.6,19,30.5],[3.2,15.5,32],[3.8,13.5,27.5],[4.3,15,22.5],[4.7,14,18],[5.1,12.5,18.5],[5.7,10.5,23.5],[6.3,10,28],[6.8,10,30],[7.3,12,31.5],[7.8,16.5,32],[8.1,20,32],[8.7,26.5,30],[9.9,33,25]] },
+    { id: "G", kind: "G", path: [[0,42.5,13.8],[6.5,42.5,13.8],[8.1,41.2,14.4],[8.7,43.6,14.2],[9.9,43.6,14]] },
+    { id: "LD", kind: "F", path: [[0,9,71],[1.0,9,71],[2.2,7.5,69],[5.3,7.5,69],[6.3,7,63.5],[6.9,7,63.5],[8.0,7.5,68.5],[9.9,7.5,69]] },
+    { id: "F2", kind: "F", path: [[0,64.5,80],[5.5,64.5,80],[6.5,66,68],[7.4,64.5,54],[8.1,60,43],[8.65,57,36.5],[9.2,54.5,31],[9.9,52.5,27]] },
+    { id: "F1", kind: "F", path: [[0,42.5,71],[0.7,31,66.5],[1.4,19,59],[2.0,10.5,51],[2.6,7.8,43],[3.2,7.8,35],[3.8,8.5,27.5],[4.3,10.5,21.5],[4.6,9,18.5],[4.9,6.3,20],[5.3,5,25],[5.9,5,30.5],[6.6,5.2,35],[7.1,10.5,36],[7.6,18.5,36],[8.1,26.5,36],[8.7,32,31],[9.3,36,24],[9.9,38,20]] }
+  ],
+  puck: [
+    { t: 0, carry: "LD" },
+    { t: 1.0, to: "F1", via: [1.5, 61], dur: 0.9, kind: "pass" },
+    { t: 8.1, to: "F2", dur: 0.55, kind: "pass" },
+    { t: 8.65, to: [44.2, 11.2], dur: 0.3, kind: "shot" }
+  ],
+  options: [{ step: 2, from: [5.4, 39.5], to: [6.7, 60.5], show: "callout" }],
+  callouts: [
+    { t0: 5.7, t1: 6.7, x: 33, y: 56, text: "FAKE PASS TO LD", flash: true, opt: 0 }
+  ],
+  statics: [[42.5,80.5],[42.5,86],[64.5,85.5],[9,80.5]],
+  labels: [{ x: 44, y: 29, text: "SLOT" }],
+  say: "Point man has it at the left point. F1, you start in the middle and come across to the wall. Point man bumps it down the boards to you. Take it down the wall and drag their defender deep toward the corner before you cut back. Come straight back up the wall. Stay on the boards and fake the pass up to the point. Point man, step in and call for it. Their high defender will turn to the boards to cut it off. The second he does, make a quick cut to the middle and put it straight across the ice for the one-timer. Far side, arrive as the pass does. Defenders, sticks only. We go both sides.",
+  setup: [
+    "A defenceman at the left point with pucks, just inside the blue line. F1 starts in the middle of the ice, just inside the blue line.",
+    "The shooters line up on the far side and leave late.",
+    "D1 starts up high, on the point man. D2 starts inside, between the faceoff dot and the hashmarks, and skates out to F1 as he comes down the wall.",
+    "Stick-on-puck pressure only. Goalie in the net.",
+    "Run it from the right point as well."
+  ],
+  cues: [
+    "Point man: bump it off the wall into F1’s path, not at his feet.",
+    "F1: take the defender deep before you cut back. The deeper he goes, the more room you have coming back up.",
+    "Sink the hips and ride the outside edge on the cutback. Puck stays on the wall side of your body.",
+    "Come straight back up the boards and fake the pass up the wall to the point, eyes and stick. Its job is to turn D1 toward the boards to cut off the pass. The moment his feet turn, make a quick cut to the middle. He’s left on the wall and the ice is yours.",
+    "Stay on the boards until the fake is made. If you drift to the middle first, you pull D1 down onto you and the space is gone.",
+    "The pass goes straight across the ice, flat and firm. Shooter: stick down, arrive late, one touch."
+  ],
+  dfit: [
+    "Your D now have two jobs here: the point man on offence, and the two pressure spots.",
+    "Point man: after the bump, stay available. When F1 comes back up the wall, step in a stride or two with your stick down and call for it. That’s what sells the fake.",
+    "D1: pressure the point, drop just inside the top of the circle as the puck goes deep, then close on him as he comes back up. The fake is there to turn you to the boards, so read his eyes before you jump the pass.",
+    "D2: start inside by the dot and close on him from the middle out. If he beats you with the cutback, recover and chase, but stay below the top of the circle. The high side belongs to D1."
+  ],
+  harder: [
+    "Live from the hashmarks down: if D2 strips it and clears, the rep is over.",
+    "Give the carrier a read: if D1 drops down on him anyway, the pass back to the point is real and the point man shoots.",
+    "Shooter goes all the way to the back post for a tap-in instead of the far-side one-timer."
+  ],
+  vids: [
+    { v: "uk8w9CXZsAM", t: 525, title: "How to protect the puck like Crosby: the outside edge wall", by: "Train 2.0 Hockey" },
+    { v: "na9CUklrBmg", t: 160, title: "Pro hockey training: cut backs and fakes", by: "NSDA Hockey" }
+  ]
+},
+{
+  id: "drill-4", name: "Down-Low Double Cutback", short: "Down-low cutbacks", mins: 10, minsLabel: "10 min", tag: "Drill 4 · puck protection down low",
+  purpose: "Two cutbacks and a cycle in one shift, all below the hashmarks.",
+  view: { x0: 0, x1: 62, y1: 52 }, T: 13.2,
+  steps: [
+    { t1: 2.5, text: "F1 and D1 go first. Once they’re moving, coach dumps the puck straight into the corner boards and backs out. It stops dead and F1 skates onto it with D1 on their back. F2 stays above the puck as the outlet." },
+    { t1: 4.4, text: "Cutback one, on the wall. Three hard strides up so D1 has to commit, then cut back toward the boards and head for the goal line." },
+    { t1: 8.0, text: "F1 takes it below the goal line. D1 races to the post to cut them off. Cutback two, behind the net: F1 turns back the way they came and leaves D1 at the post." },
+    { t1: 10.5, text: "Now the cycle. F1 climbs the wall again with D1 chasing, F2 curls down underneath, and F1 banks it back down the wall. F1 goes straight to the slot." },
+    { t1: 13.2, text: "F2 picks it up and drives the goal line. As D1 closes, F2 moves it early to F1 in the slot for the shot, then goes to the net for the rebound." }
+  ],
+  actors: [
+    { id: "C", kind: "C", path: [[0,22.1,22.6],[1.15,22.1,22.6],[1.8,24,30.5],[2.6,24.5,40],[3.4,30,46.5],[13.2,30,46.5]] },
+    { id: "D1", kind: "D", path: [[0,21,33],[1.0,16,23.5],[1.9,13.8,18],[2.5,11.6,21],[3.1,12.2,27],[3.6,11.6,31],[4.2,11,26],[4.8,12,20],[5.5,20,15],[6.1,29,12.5],[6.6,35,10.5],[7.0,36.5,7.5],[7.6,33,6.2],[8.2,26,7.2],[8.8,19.5,10],[9.3,12.8,14.8],[9.8,9.5,19.5],[10.3,9.2,23.5],[10.9,10.5,19.5],[11.4,15,18],[11.9,20.5,15.5],[12.5,23,16],[13.2,25,17]] },
+    { id: "G", kind: "G", path: [[0,41.5,13.8],[4.4,40.6,13.4],[6.6,40.2,12.8],[8.5,40.6,13.4],[11.4,40.4,12.8],[12.2,41.4,14],[13.2,41.5,14]] },
+    { id: "F2", kind: "F", path: [[0,33,38],[2.5,29,35],[4.4,25,33],[6.6,25,31.5],[8.4,20.5,27],[9.2,17,20],[10.0,13,14.5],[10.5,10.5,13],[10.9,13,11.6],[11.4,18.5,10.8],[11.8,21.5,11.2],[12.4,26,11.8],[13.2,32,13.5]] },
+    { id: "F1", kind: "F", path: [[0,16,34],[1.0,11,24],[1.8,10.5,13],[2.5,7.2,20],[3.0,8.6,26],[3.3,7,29.5],[3.55,4.6,27.5],[3.9,4.8,23],[4.4,7,17.5],[4.9,11,12],[5.5,18,8],[6.1,25,6.8],[6.6,31,7],[6.9,32.6,4.9],[7.15,30,3.6],[7.5,25.5,4.2],[8.0,20,6.5],[8.5,14,10],[9.0,8.5,15],[9.5,5.8,21],[10.0,4.8,27],[10.5,10,29],[11.2,20,27.5],[11.9,29,25],[12.5,32,24],[13.2,33,22.5]] }
+  ],
+  puck: [
+    { t: 0, at: [20.2, 20.8] },
+    { t: 1.0, to: [8.45, 9.9], dur: 0.45, kind: "pass" },
+    { t: 1.85, carry: "F1" },
+    { t: 10.0, to: "F2", via: [1.8, 21], dur: 0.5, kind: "pass" },
+    { t: 11.6, to: "F1", dur: 0.45, kind: "pass" },
+    { t: 12.25, to: [41, 11.2], dur: 0.3, kind: "shot" }
+  ],
+  tags: [{ step: 1, x: 7.8, y: 33.4, text: "1" }, { step: 2, x: 36.4, y: 3, text: "2" }],
+  statics: [[42,48],[47,48],[52,48]],
+  say: "Two forwards and one defender, all below the hashmarks. I spot a puck in the corner. I want two cutbacks before we shoot: one on the wall and one behind the net. Sell each one with three hard strides, then cut back toward the boards. After the second, cycle it. F2, stay above the puck until the cycle, then move it to the slot early, before the defender gets to you. Defenders, play it live.",
+  setup: [
+    "Play stays below the hashmarks on one side. Goalie in the net.",
+    "F1 and D1 start at the hashmarks, F2 starts high as the outlet. Coach stands inside the zone near the corner with the pucks.",
+    "The players go first. Once they’re moving, coach dumps it straight at the corner boards from close range so it hits and stops, then backs out of the way.",
+    "The rule: two cutbacks and one cycle before a shot counts.",
+    "Shifts are 30 seconds. Shot, freeze or clear before then, coach spots another puck."
+  ],
+  cues: [
+    "Every cutback starts with a sell. Three hard strides so the defender has to commit.",
+    "Cut back toward the boards, never into the defender. Hips low, puck on the far side of your body.",
+    "Explode out of the turn. The two strides after the cutback are where you win the space.",
+    "Read their feet. If they stopped with you, cut back again. If they overskated, attack the net.",
+    "F2 stays above the puck and moves with it so the cycle pass is always there. Once F2 has it, the pass to the slot goes early."
+  ],
+  dfit: [
+    "D1 plays it live. This is the best 1-on-1 containment work in the practice.",
+    "Stay on the defensive side, stick on puck, and stop when they stop. Don’t chase the cutback in a circle.",
+    "Behind the net, pick a post and beat them to it. Following them around the net is how you lose them.",
+    "On the cycle, let the first forward go and take the new puck carrier."
+  ],
+  harder: [
+    "Add D2 at the net-front: 2v2 below the dots, same two-cutback rule, and the pair has to switch on the cycle.",
+    "The carrier can’t pass until they’ve beaten their defender with two cutbacks in a row.",
+    "No shot inside 30 seconds and the forwards stay on to defend the next pair."
+  ],
+  vids: [
+    { v: "Qj1TRCNo6GE", t: 0, title: "1v1 block out walk out", by: "Hockey Coach Vision" },
+    { v: "na9CUklrBmg", t: 160, title: "Pro hockey training: cut backs and fakes", by: "NSDA Hockey" },
+    { url: "https://icehockeysystems.com/node/2676626", title: "Coyle cutback off wall retrieval below goal line", by: "Ice Hockey Systems · NHL clip" },
+    { url: "https://icehockeysystems.com/node/2548491", title: "Garland’s cutbacks below goal line lead to a goal", by: "Ice Hockey Systems · NHL clip" }
+  ]
+}
+];
+
+DRILLS.forEach(d => {
+  let t = 0;
+  d.steps.forEach(s => { s.t0 = t; t = s.t1; });
+  d.byId = {};
+  d.actors.forEach(a => { d.byId[a.id] = a; if (d.loopEnd && a.path.length > 2) a.path.loopT = d.loopEnd; });
+});
+
+/* ---------- motion maths ---------- */
+function vel(path, i) {
+  const n = path.length, T = path.loopT;
+  if (i === n - 1) return [0, 0];
+  let a;
+  if (i === 0) {
+    const j = T ? path.findIndex(q => Math.abs(q[0] - T) < 1e-9) : -1;
+    if (j < 1) return [0, 0];
+    a = [path[j - 1][0] - T, path[j - 1][1], path[j - 1][2]];
+  } else a = path[i - 1];
+  const b = path[i], c = path[i + 1];
+  if ((a[1] === b[1] && a[2] === b[2]) || (c[1] === b[1] && c[2] === b[2])) return [0, 0];
+  const dt = c[0] - a[0];
+  return [(c[1] - a[1]) / dt, (c[2] - a[2]) / dt];
+}
+function posAt(path, t) {
+  const n = path.length;
+  if (n === 1 || t <= path[0][0]) return [path[0][1], path[0][2]];
+  if (t >= path[n - 1][0]) return [path[n - 1][1], path[n - 1][2]];
+  let i = 0;
+  while (i < n - 2 && t >= path[i + 1][0]) i++;
+  const p0 = path[i], p1 = path[i + 1], dt = p1[0] - p0[0], u = (t - p0[0]) / dt;
+  const v0 = vel(path, i), v1 = vel(path, i + 1);
+  const u2 = u * u, u3 = u2 * u;
+  const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+  return [
+    h00 * p0[1] + h10 * dt * v0[0] + h01 * p1[1] + h11 * dt * v1[0],
+    h00 * p0[2] + h10 * dt * v0[1] + h01 * p1[2] + h11 * dt * v1[1]
+  ];
+}
+/* where the puck sits on a carrier's stick: ahead of them, drifting toward the net when they stop */
+function stick(d, id, t) {
+  const path = d.byId[id].path, p = posAt(path, t), a = posAt(path, t - 0.1), b = posAt(path, t + 0.1);
+  let dx = b[0] - a[0], dy = b[1] - a[1];
+  const sp = Math.hypot(dx, dy);
+  let nx = 42.5 - p[0], ny = 11 - p[1];
+  const nm = Math.hypot(nx, ny) || 1; nx /= nm; ny /= nm;
+  const w = Math.min(1, sp / 0.8);
+  let ux = (sp ? dx / sp : 0) * w + nx * (1 - w), uy = (sp ? dy / sp : 0) * w + ny * (1 - w);
+  const um = Math.hypot(ux, uy);
+  if (um < 0.05) { ux = nx; uy = ny; } else { ux /= um; uy /= um; }
+  return [p[0] + ux * 3.4, p[1] + uy * 3.4];
+}
+function along(pts, u) {
+  let total = 0; const seg = [];
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); total += l; }
+  let s = u * total;
+  for (let i = 0; i < seg.length; i++) {
+    if (s <= seg[i] || i === seg.length - 1) {
+      const k = seg[i] ? Math.min(1, s / seg[i]) : 0;
+      return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
+    }
+    s -= seg[i];
+  }
+  return pts[pts.length - 1];
+}
+function moveLine(d, i) {
+  const e = d.puck[i];
+  const start = i > 0 ? puckFrom(d, i - 1, e.t) : e.from;
+  const end = typeof e.to === "string" ? stick(d, e.to, e.t + e.dur) : e.to;
+  return e.via ? [start, e.via, end] : [start, end];
+}
+function puckFrom(d, i, t) {
+  const e = d.puck[i];
+  if (e.at) return e.at;
+  if (e.carry) {
+    const s = stick(d, e.carry, t);
+    if (i === 0) return s;
+    const k = Math.min(1, (t - e.t) / 0.18);
+    if (k >= 1) return s;
+    const prev = puckFrom(d, i - 1, e.t);
+    return [prev[0] + (s[0] - prev[0]) * k, prev[1] + (s[1] - prev[1]) * k];
+  }
+  if (t >= e.t + e.dur) return typeof e.to === "string" ? stick(d, e.to, t) : e.to;
+  return along(moveLine(d, i), Math.max(0, (t - e.t) / e.dur));
+}
+function puckAt(d, t) {
+  let i = 0;
+  while (i < d.puck.length - 1 && t >= d.puck[i + 1].t) i++;
+  return puckFrom(d, i, t);
+}
+function possession(d) {
+  const out = {};
+  d.puck.forEach((e, i) => {
+    const next = i < d.puck.length - 1 ? d.puck[i + 1].t : d.T;
+    let who = null, a = e.t;
+    if (e.carry) who = e.carry;
+    else if (typeof e.to === "string") { who = e.to; a = e.t + e.dur; }
+    if (who && next > a) (out[who] = out[who] || []).push([a, next]);
+  });
+  return out;
+}
+
+if (typeof module !== "undefined") module.exports = { DRILLS, posAt, puckAt, possession };
+
+/* ---------- page ---------- */
+if (typeof document !== "undefined") (function () {
+  const $ = id => document.getElementById(id);
+  const svg = $("rink"), planEl = $("plan"), notesEl = $("notes"), scrub = $("scrub");
+  const u = v => (v * 10).toFixed(1);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const st = { di: 0, t: 0, playing: false, stopAt: 0, focus: 0, rate: 0.75, started: false, loopOK: false };
+  let cur = DRILLS[0], groups = [], coEls = [], optEls = [], puckEl = null, raf = 0, last = 0, wake = null;
+
+  const RINK =
+    '<path class="ice" d="M0,1300 L0,280 A280,280 0 0 1 280,0 L570,0 A280,280 0 0 1 850,280 L850,1300 Z"/>' +
+    '<rect class="l-blue" x="0" y="745" width="850" height="10"/>' +
+    '<line class="l-red" x1="57.5" y1="110" x2="792.5" y2="110" stroke-width="2.6"/>' +
+    [205, 645].map(cx =>
+      '<circle class="l-red" cx="' + cx + '" cy="310" r="150" stroke-width="2.2"/>' +
+      '<circle class="dot" cx="' + cx + '" cy="310" r="10"/>' +
+      '<circle class="dot" cx="' + cx + '" cy="800" r="10"/>' +
+      [282, 338].map(y =>
+        '<line class="l-red" stroke-width="2.2" x1="' + (cx - 150) + '" y1="' + y + '" x2="' + (cx - 172) + '" y2="' + y + '"/>' +
+        '<line class="l-red" stroke-width="2.2" x1="' + (cx + 150) + '" y1="' + y + '" x2="' + (cx + 172) + '" y2="' + y + '"/>'
+      ).join("")
+    ).join("") +
+    '<path class="crease" d="M365,110 A60,60 0 0 0 485,110 Z"/>' +
+    '<path class="net" d="M395,110 L395,86 Q395,74 407,74 L443,74 Q455,74 455,86 L455,110"/>' +
+    '<path class="boards" d="M0,1300 L0,280 A280,280 0 0 1 280,0 L570,0 A280,280 0 0 1 850,280 L850,1300"/>';
+
+  function sample(path, a, b) {
+    const n = Math.max(2, Math.ceil((b - a) / 0.008)), pts = [];
+    for (let k = 0; k <= n; k++) pts.push(posAt(path, a + (b - a) * k / n));
+    return pts;
+  }
+  function plen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
+  function wavy(pts) {
+    const s = [0];
+    for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const L = s[s.length - 1], A = 0.72, lam = 3.3, taper = 2;
+    return pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      let tx = b[0] - a[0], ty = b[1] - a[1]; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+      const env = Math.max(0, Math.min(1, s[i] / taper, (L - s[i]) / taper));
+      const o = A * Math.sin(2 * Math.PI * s[i] / lam) * env;
+      return [p[0] - ty * o, p[1] + tx * o];
+    });
+  }
+  const toD = pts => "M" + pts.map(p => u(p[0]) + "," + u(p[1])).join("L");
+  function endDir(pts) {
+    const e = pts[pts.length - 1]; let j = pts.length - 2;
+    while (j > 0 && Math.hypot(e[0] - pts[j][0], e[1] - pts[j][1]) < 1) j--;
+    let dx = e[0] - pts[j][0], dy = e[1] - pts[j][1]; const m = Math.hypot(dx, dy) || 1;
+    return [dx / m, dy / m];
+  }
+  function arrow(pts, size) {
+    const e = pts[pts.length - 1], d = endDir(pts), w = size * 0.5;
+    const bx = e[0] - d[0] * size * 0.75, by = e[1] - d[1] * size * 0.75, tx = e[0] + d[0] * size * 0.25, ty = e[1] + d[1] * size * 0.25;
+    return '<polygon points="' + u(tx) + "," + u(ty) + " " + u(bx - d[1] * w) + "," + u(by + d[0] * w) + " " + u(bx + d[1] * w) + "," + u(by - d[0] * w) + '"/>';
+  }
+
+  function buildRoutes(d) {
+    const poss = possession(d), out = d.steps.map(() => "");
+    d.steps.forEach((s, si) => {
+      d.actors.forEach(a => {
+        if (a.kind !== "F" && a.kind !== "D") return;
+        const mine = poss[a.id] || [], cuts = [s.t0, s.t1];
+        mine.forEach(r => r.forEach(t => { if (t > s.t0 + 0.02 && t < s.t1 - 0.02) cuts.push(t); }));
+        cuts.sort((x, y) => x - y);
+        let h = "";
+        for (let k = 0; k < cuts.length - 1; k++) {
+          const a0 = cuts[k], b0 = cuts[k + 1], pts = sample(a.path, a0, b0), L = plen(pts);
+          if (L < 1.6) continue;
+          const mid = (a0 + b0) / 2, carrying = mine.some(r => mid >= r[0] && mid < r[1]);
+          h += '<path d="' + toD(carrying ? wavy(pts) : pts) + '"/>';
+          if (b0 === s.t1 && L > 3.2) h += arrow(pts, a.kind === "D" ? 1.6 : 1.9);
+        }
+        if (h) out[si] += '<g class="k-' + a.kind + '">' + h + "</g>";
+      });
+    });
+    d.puck.forEach((e, i) => {
+      if (!e.to) return;
+      const si = Math.max(0, d.steps.findIndex(s => e.t >= s.t0 && e.t < s.t1));
+      const pts = moveLine(d, i);
+      let h;
+      if (e.kind === "shot") {
+        const dir = endDir(pts), n = [-dir[1] * 0.42, dir[0] * 0.42];
+        const cut = [pts[1][0] - dir[0] * 1.3, pts[1][1] - dir[1] * 1.3];
+        h = [1, -1].map(sg => '<path d="' + toD([[pts[0][0] + n[0] * sg, pts[0][1] + n[1] * sg], [cut[0] + n[0] * sg, cut[1] + n[1] * sg]]) + '"/>').join("") + arrow(pts, 2.4);
+      } else {
+        h = '<path class="dash" d="' + toD(pts) + '"/>' + arrow(pts, 1.9);
+      }
+      out[si] += '<g class="k-P">' + h + "</g>";
+    });
+    (d.options || []).forEach((o, oi) => {
+      const pts = [o.from, o.to];
+      out[o.step] += '<g class="k-O' + (o.show === "callout" ? " only-hot" : "") + '" data-opt="' + oi + '"><path class="dash" d="' + toD(pts) + '"/>' + arrow(pts, 1.8) + "</g>";
+    });
+    (d.tags || []).forEach(g => {
+      out[g.step] += '<g class="tag" transform="translate(' + u(g.x) + " " + u(g.y) + ')"><circle r="15"/><text dy=".35em">' + g.text + "</text></g>";
+    });
+    return out.map((h, i) => '<g class="routes" data-step="' + i + '">' + h + "</g>").join("");
+  }
+
+  function token(a) {
+    const open = '<g class="tok t' + a.kind + '" data-id="' + a.id + '">';
+    if (a.kind === "F") return open + '<circle r="27"/><text dy=".35em">' + a.id + "</text></g>";
+    if (a.kind === "D") return open + '<rect x="-25" y="-25" width="50" height="50" rx="9"/><text dy=".35em">' + a.id + "</text></g>";
+    if (a.kind === "G") return open + '<rect x="-27" y="-18" width="54" height="36" rx="18"/><text dy=".35em">G</text></g>';
+    return open + '<circle r="25"/><text dy=".35em">C</text></g>';
+  }
+
+  function build() {
+    const d = cur, v = d.view;
+    svg.setAttribute("viewBox", (v.x0 * 10 - 14) + " -14 " + ((v.x1 - v.x0) * 10 + 28) + " " + (v.y1 * 10 + 14));
+    let h = RINK;
+    if (d.zone) h += '<polygon class="zone" points="' + d.zone.map(p => u(p[0]) + "," + u(p[1])).join(" ") + '"/>';
+    (d.labels || []).forEach(l => { h += '<text class="rlabel" x="' + u(l.x) + '" y="' + u(l.y) + '">' + esc(l.text) + "</text>"; });
+    (d.statics || []).forEach(p => { h += '<circle class="q" cx="' + u(p[0]) + '" cy="' + u(p[1]) + '" r="24"/>'; });
+    h += buildRoutes(d);
+    const order = { C: 0, G: 1, D: 2, F: 3 };
+    d.actors.slice().sort((a, b) => order[a.kind] - order[b.kind]).forEach(a => { h += token(a); });
+    h += '<g class="puck"><circle class="halo" r="15"/><circle class="core" r="7.5"/></g>';
+    (d.callouts || []).forEach((c, ci) => {
+      const w = c.text.length * 17.5 + 34;
+      h += '<g class="callout off' + (c.flash ? " flash" : "") + '" data-co="' + ci + '">' +
+        (c.line ? '<line x1="' + u(c.x) + '" y1="' + u(c.y) + '" x2="' + u(c.line[0]) + '" y2="' + u(c.line[1]) + '"/>' : "") +
+        '<rect x="' + (c.x * 10 - w / 2).toFixed(1) + '" y="' + (c.y * 10 - 24).toFixed(1) + '" width="' + w.toFixed(1) + '" height="48" rx="8"/>' +
+        '<text x="' + u(c.x) + '" y="' + u(c.y) + '" dy=".36em">' + esc(c.text) + "</text></g>";
+    });
+    svg.innerHTML = h;
+    d.actors.forEach(a => { a.el = svg.querySelector('[data-id="' + a.id + '"]'); });
+    puckEl = svg.querySelector(".puck");
+    groups = Array.from(svg.querySelectorAll(".routes"));
+    coEls = Array.from(svg.querySelectorAll(".callout"));
+    optEls = Array.from(svg.querySelectorAll("[data-opt]"));
+  }
+
+  function draw() {
+    const d = cur;
+    d.actors.forEach(a => { const p = posAt(a.path, st.t); a.el.setAttribute("transform", "translate(" + u(p[0]) + " " + u(p[1]) + ")"); });
+    const pk = puckAt(d, st.t);
+    puckEl.setAttribute("transform", "translate(" + u(pk[0]) + " " + u(pk[1]) + ")");
+    const hot = {};
+    coEls.forEach((el, i) => {
+      const c = d.callouts[i], on = st.t >= c.t0 && st.t < c.t1;
+      el.classList.toggle("off", !on);
+      if (on && c.opt != null) hot[c.opt] = true;
+    });
+    optEls.forEach(el => el.classList.toggle("hot", !!hot[el.getAttribute("data-opt")]));
+    scrub.value = st.t;
+  }
+
+  function ui() {
+    const d = cur, atEnd = st.t >= d.T - 0.001;
+    $("cap-n").textContent = st.focus + 1;
+    $("cap").textContent = d.steps[st.focus].text;
+    $("play-tx").textContent = st.playing ? "Pause" : atEnd ? "Replay" : "Play";
+    $("play-ic").setAttribute("d", st.playing ? "M3.5 2.2h3.2v11.6H3.5zM9.3 2.2h3.2v11.6H9.3z" : "M4 2.2v11.6L13.5 8z");
+    groups.forEach((g, i) => g.classList.toggle("future", cur.focusOnly ? i !== st.focus : st.started && i > st.focus));
+    notesEl.querySelectorAll(".seq button").forEach((b, i) => { if (i === st.focus) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  }
+
+  function idxAt(t) { let i = 0; cur.steps.forEach((s, k) => { if (t >= s.t0) i = k; }); return i; }
+
+  function tick(ts) {
+    raf = 0;
+    if (!st.playing) return;
+    const dt = last ? Math.min(0.25, (ts - last) / 1000) : 0;
+    last = ts;
+    st.t += dt * st.rate;
+    let changed = false;
+    if (st.t >= st.stopAt) {
+      if (cur.loopEnd && st.loopOK) { st.t = 0; st.focus = 0; }
+      else { st.t = st.stopAt; st.playing = false; }
+      changed = true;
+    }
+    else { const f = idxAt(st.t); if (f !== st.focus) { st.focus = f; changed = true; } }
+    draw();
+    if (changed) ui();
+    if (st.playing) raf = requestAnimationFrame(tick);
+  }
+  function run() {
+    st.playing = true; st.started = true; last = 0;
+    if (!raf) raf = requestAnimationFrame(tick);
+    try {
+      if (navigator.wakeLock && !wake) navigator.wakeLock.request("screen").then(l => { wake = l; l.addEventListener("release", () => { wake = null; }); }).catch(() => {});
+    } catch (e) {}
+    ui();
+  }
+  function pause() { st.playing = false; ui(); }
+  function playStep(i) { st.loopOK = false; st.focus = i; st.t = cur.steps[i].t0; st.stopAt = cur.steps[i].t1; draw(); run(); }
+  function togglePlay() {
+    if (st.playing) return pause();
+    if (st.t >= cur.T - 0.001) { st.t = 0; st.focus = 0; }
+    st.stopAt = cur.loopEnd || cur.T; st.loopOK = !!cur.loopEnd; if (st.t >= st.stopAt - 0.001) { st.t = 0; st.focus = 0; } draw(); run();
+  }
+  function nextStep() {
+    const s = cur.steps[st.focus];
+    st.loopOK = false;
+    if (st.t >= cur.T - 0.001) return playStep(0);
+    if (st.t >= s.t1 - 0.001) return playStep(st.focus + 1);
+    st.stopAt = s.t1; run();
+  }
+  function prevStep() {
+    const s = cur.steps[st.focus];
+    st.playing = false; st.started = true;
+    if (st.t <= s.t0 + 0.001 && st.focus > 0) st.focus--;
+    st.t = cur.steps[st.focus].t0;
+    draw(); ui();
+  }
+
+  function list(title, items, cls) {
+    return '<section' + (cls ? ' class="' + cls + '"' : "") + "><h3>" + title + '</h3><ul class="pts">' + items.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>";
+  }
+  const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  function renderNotes() {
+    const d = cur;
+    notesEl.innerHTML =
+      '<section class="say"><h3>Say this at the board</h3><p>' + esc(d.say) + "</p></section>" +
+      '<section><h3>The sequence</h3><ol class="seq">' + d.steps.map((s, i) =>
+        '<li><button type="button" data-step="' + i + '"><span class="sn">' + (i + 1) + "</span><span>" + esc(s.text) + "</span></button></li>").join("") + "</ol></section>" +
+      '<details class="more"><summary>Setup and coaching notes</summary><div class="cols">' + list("Setup", d.setup) + list("Cues for the forwards", d.cues) + list(d.dfitTitle || "Where your D fit", d.dfit, "dfit") + list(d.harderTitle || "Make it harder", d.harder) + "</div></details>";
+  }
+
+  function setDrill(i) {
+    st.di = i; cur = DRILLS[i];
+    st.t = 0; st.playing = false; st.focus = 0; st.started = false;
+    $("d-tag").textContent = cur.tag; $("d-name").textContent = cur.name; $("d-purpose").textContent = cur.purpose;
+    scrub.max = cur.T;
+    setRate(cur.slow ? 0.36 : 0.75);
+    planEl.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === i ? "true" : "false"));
+    build(); renderNotes(); draw(); ui();
+  }
+
+  let start = 0;
+  planEl.innerHTML = DRILLS.map((d, i) => {
+    const h = '<button type="button" role="tab" data-i="' + i + '" style="--m:' + d.mins + '"><span class="clock">0:' + String(start).padStart(2, "0") + '</span><span class="nm">' + esc(d.short) + '</span><span class="min">' + d.minsLabel + "</span></button>";
+    start += d.mins;
+    return h;
+  }).join("");
+
+  planEl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const i = +b.dataset.i; setDrill(i);
+    try { location.hash = DRILLS[i].id; } catch (err) {}
+  });
+  notesEl.addEventListener("click", e => {
+    const b = e.target.closest(".seq button"); if (!b) return;
+    playStep(+b.dataset.step);
+    if (window.matchMedia("(max-width: 920px)").matches) svg.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  $("play").addEventListener("click", togglePlay);
+  $("next").addEventListener("click", nextStep);
+  $("prev").addEventListener("click", prevStep);
+  scrub.addEventListener("input", () => {
+    st.playing = false; st.started = true; st.t = +scrub.value; st.focus = idxAt(Math.min(st.t, cur.T - 0.001));
+    draw(); ui();
+  });
+  function setRate(r) {
+    st.rate = r;
+    $("sp-slow").setAttribute("aria-pressed", r < 0.5 ? "true" : "false");
+    $("sp-norm").setAttribute("aria-pressed", r < 0.5 ? "false" : "true");
+  }
+  $("sp-slow").addEventListener("click", () => setRate(0.36));
+  $("sp-norm").addEventListener("click", () => setRate(0.75));
+  $("routes").addEventListener("change", e => svg.classList.toggle("routes-off", !e.target.checked));
+  document.addEventListener("keydown", e => {
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "BUTTON" || tag === "A") return;
+    if (e.key === " ") { e.preventDefault(); togglePlay(); }
+    else if (e.key === "ArrowRight") nextStep();
+    else if (e.key === "ArrowLeft") prevStep();
+  });
+
+  function fromHash() {
+    let h = ""; try { h = location.hash.replace("#", ""); } catch (e) {}
+    const i = DRILLS.findIndex(d => d.id === h);
+    return i < 0 ? 0 : i;
+  }
+  window.addEventListener("hashchange", () => { const i = fromHash(); if (i !== st.di) setDrill(i); });
+  setDrill(fromHash());
+})();
+</script>
+
+</body>
+</html>

@@ -662,9 +662,9 @@ const DRILLS = [
   view: { x0: 0, x1: 85, y1: 100 }, T: 18,
   cam: [[0,100,0],[8.6,100,0],[10.6,78,0],[12.6,52,0],[14.4,20,0],[15.6,0,0],[18,0,0]],
   steps: [
-    { t1: 2.0, text: "The draw is a scramble and the puck squirts to the boards, same as the game. C gets it. LW boxes out his man. D1 does not chase it: he drops below the puck and calls for it." },
+    { t1: 2.0, text: "Lined up the way we were in the game: both wingers on the inside, D1 back in the corner, their man alone on the wall. The draw is a scramble and the puck squirts to the boards. C gets to it first, with their wall man coming down on him. D1 is already below him and calls for it." },
     { t1: 3.6, text: "C does not turn up the wall into pressure. He bumps it back to D1. Possession first. Now we have the puck and a second to look." },
-    { t1: 6.2, text: "D1 goes D-to-D behind the net, away from their forecheck. Everybody resets: RW to the far wall, C swings low under the puck, LW comes across to the middle." },
+    { t1: 6.2, text: "D1 goes D-to-D behind the net, away from their forecheck. Everybody resets: RW to the far wall, C swings low under the puck, LW comes back across to the left side." },
     { t1: 8.0, text: "D2 puts it on RW’s tape at the hashmarks. One touch to C, who is coming underneath with speed." },
     { t1: 10.6, text: "Out as five. C in the middle, a winger on each side, both D right behind. It’s a 3-on-2." },
     { t1: 12.6, text: "Attack it. C moves the puck wide to LW early, before their D can step up." },
@@ -675,15 +675,15 @@ const DRILLS = [
   actors: [
     { id: "G", kind: "G", path: [[0,41.5,186.2],[3.6,41.5,186.2],[4.8,43.8,186.2],[18,43.8,186.2]] },
     { id: "G2", kind: "G", path: [[0,42.5,13.8],[14.5,42.5,13.8],[15.6,41.5,13.7],[16.4,40.6,13.6],[17.1,42.3,13.7],[18,43.5,13.7]] },
-    { id: "X1", kind: "X", path: [[0,20.5,166.2],[0.7,20.5,166.2],[1.4,16.5,170],[2,13.5,173.5],[2.8,11,175],[3.6,9.5,181],[4.4,13,186.5],[5.2,19,185],[6,26,175],[7.2,38,166],[8.4,50,154],[9.4,55,140],[10.6,54,123],[12,53,109],[13.6,52,95],[15,50,83],[16.4,49,74],[18,48,69]] },
-    { id: "X2", kind: "X", path: [[0,6.5,165.3],[0.6,6.5,165.3],[1.3,7.2,164.8],[2,7.5,164.8],[3.2,5.5,163.5],[5,7,160],[7,14,152],[9,20,142],[10.6,21,130],[12,20,112],[13.6,20,95],[15,21,82],[16.4,23,72],[18,25,66]] },
-    { id: "X3", kind: "X", path: [[0,34.5,165.3],[2.4,34.5,165.3],[3.4,41,169],[4.4,50,174.5],[5.2,56,177.5],[6.2,59,174],[7,70,167],[7.6,75,161],[8.4,74,152],[9.4,72,142],[10.6,70,130],[12,69,112],[13.6,67,95],[15,66,82],[16.4,64,72],[18,62,66]] },
-    { id: "X4", kind: "X", path: [[0,12,132],[4,12,130],[7,18,116],[9,26,105],[10.6,32,96],[12,32,86],[13.6,32,69],[14.5,33,55],[15.2,35,46],[16,36,37],[16.5,36,34],[17,34,32],[18,32,30]] },
-    { id: "X5", kind: "X", path: [[0,54,132],[4,54,130],[7,56,116],[9,55,105],[10.6,54,96],[12,53,86],[13.6,53,69],[14.5,53,55],[15.2,52,49],[16,51.5,44],[16.5,53,37],[17,56,30],[18,57,26]] },
-    { id: "D1", kind: "D", path: [[0,13.5,180.5],[0.6,13.5,180.5],[1.6,12.5,185.5],[2.4,13,189.5],[3,15,191.5],[3.6,22,193.5],[4.6,27,191],[6,27,183],[7.4,28,172],[8.6,29,160],[9.6,30,150],[10.6,30,138],[12,30,122],[13.6,30,104],[15,30,89],[16.4,30,78],[18,30,72]] },
+    { id: "X1", kind: "X", path: [[0,20.5,166.2],[0.7,20.5,166.2],[1.4,16.5,170],[2,13.5,173.5],[2.8,12.5,175.5],[3.6,9.5,181],[4.4,13,186.5],[5.2,19,185],[6,26,175],[7.2,38,166],[8.4,50,154],[9.4,55,140],[10.6,54,123],[12,53,109],[13.6,52,95],[15,50,83],[16.4,49,74],[18,48,69]] },
+    { id: "X2", kind: "X", path: [[0,5.5,164],[0.8,5.5,164],[1.5,5.5,169],[2.1,6.5,173],[2.8,6.5,175],[3.6,7,172],[5,8,162],[7,14,152],[9,20,142],[10.6,21,130],[12,20,112],[13.6,20,95],[15,21,82],[16.4,23,72],[18,25,66]] },
+    { id: "X3", kind: "X", path: [[0,38,166],[2.4,38,166],[3.4,43,168.5],[4.4,50,174.5],[5.2,56,177.5],[6.2,59,174],[7,70,167],[7.6,75,161],[8.4,74,152],[9.4,72,142],[10.6,70,130],[12,69,112],[13.6,67,95],[15,66,82],[16.4,64,72],[18,62,66]] },
+    { id: "X4", kind: "X", path: [[0,18,129],[4,18,128],[7,24,116],[9,29,105],[10.6,32,96],[12,32,86],[13.6,32,69],[14.5,33,55],[15.2,35,46],[16,36,37],[16.5,36,34],[17,34,32],[18,32,30]] },
+    { id: "X5", kind: "X", path: [[0,40,157],[1.4,40,157],[2.6,41,150],[4,44,140],[5.6,48,128],[7,51,116],[9,53,105],[10.6,54,96],[12,53,86],[13.6,53,69],[14.5,53,55],[15.2,52,49],[16,51.5,44],[16.5,53,37],[17,56,30],[18,57,26]] },
+    { id: "D1", kind: "D", path: [[0,13.5,189],[2.4,13.5,189],[3,15,191.5],[3.6,22,193.5],[4.6,27,191],[6,27,183],[7.4,28,172],[8.6,29,160],[9.6,30,150],[10.6,30,138],[12,30,122],[13.6,30,104],[15,30,89],[16.4,30,78],[18,30,72]] },
     { id: "D2", kind: "D", path: [[0,37,178.5],[1.2,37,178.5],[2.2,44,181],[3,51,185.5],[3.6,55,190.5],[4.2,56,191.5],[4.8,58.5,189],[5.6,63,183],[6.2,65,179],[7.2,64,173],[8.4,62,162],[9.4,60,150],[10.6,58,136],[12,57,120],[13.6,56,102],[15,56,87],[16.4,56,77],[18,56,72]] },
-    { id: "LW", kind: "F", path: [[0,6.5,172.7],[0.6,6.5,172.7],[1.3,7.2,170.5],[2,7.5,169.5],[2.8,12,167],[3.6,17,163],[4.6,21,158],[5.6,23,153],[6.6,23,148],[7.8,21,140],[9.2,18,128],[10.6,16,114],[11.5,14.5,103],[12.6,11,88],[13.6,10,74],[14.5,10.5,61],[15.2,13,48],[16,18,34],[16.4,20.5,29.5],[17,21,28.5],[18,21.5,28]] },
-    { id: "RW", kind: "F", path: [[0,34.5,172.7],[1.6,34.5,172.7],[2.6,45,172],[3.6,58,167],[4.6,71,161.5],[5.4,78,158.5],[6,79.5,157],[6.6,80,156.5],[7,80,156],[8,78,146],[9.2,76,132],[10.6,74,116],[11.6,74,102],[12.6,73,88],[13.6,72,74],[14.5,71,61],[15.2,69.5,50],[16,66.5,38],[16.5,64,29],[16.9,61.5,23.5],[17.2,61,22.5],[18,60.5,22]] },
+    { id: "LW", kind: "F", path: [[0,43.5,161.5],[1.8,43.5,161.5],[2.6,38,160.5],[3.4,29,161],[4.4,22,158],[5.6,23,153],[6.6,23,148],[7.8,21,140],[9.2,18,128],[10.6,16,114],[11.5,14.5,103],[12.6,11,88],[13.6,10,74],[14.5,10.5,61],[15.2,13,48],[16,18,34],[16.4,20.5,29.5],[17,21,28.5],[18,21.5,28]] },
+    { id: "RW", kind: "F", path: [[0,38,171.5],[1.6,38,171.5],[2.6,47,171.5],[3.6,58,167],[4.6,71,161.5],[5.4,78,158.5],[6,79.5,157],[6.6,80,156.5],[7,80,156],[8,78,146],[9.2,76,132],[10.6,74,116],[11.6,74,102],[12.6,73,88],[13.6,72,74],[14.5,71,61],[15.2,69.5,50],[16,66.5,38],[16.5,64,29],[16.9,61.5,23.5],[17.2,61,22.5],[18,60.5,22]] },
     { id: "C", kind: "F", path: [[0,20.5,171.8],[0.6,20.5,171.8],[1.3,13,175.5],[2,7,178.5],[2.6,11,181],[3.2,18,180.5],[4.4,29,178],[5.4,42,174.5],[6.2,52,169],[7,60,162],[7.6,64.5,155],[8.4,62,144],[9.4,56,130],[10.6,50,114],[11.6,48,105],[12.6,46,96],[13.6,44.5,86],[14.5,44,74.5],[15.2,44,67],[16,44,61],[17,44,57],[18,43.5,54]] }
   ],
   puck: [
@@ -701,13 +701,13 @@ const DRILLS = [
     { t: 17.0, to: [44.6, 9.7], dur: 0.22, kind: "shot" }
   ],
   callouts: [
-    { t0: 2.0, t1: 3.4, x: 52, y: 154, text: "BACK TO D1", flash: true },
+    { t0: 2.0, t1: 3.4, x: 62, y: 148, text: "BACK TO D1", flash: true },
     { t0: 10.4, t1: 12.2, x: 42.5, y: 76, text: "3-ON-2: ATTACK IT" },
     { t0: 15.1, t1: 16.0, x: 66, y: 60, text: "ONE TOUCH", flash: true }
   ],
   say: "This is the first goal. Loose puck off a draw in our end, our centre picks it up, and he’s on his own. So he lugs it up the wall and it dies at the red line. Nothing wrong with his effort. The problem is the other four. Here’s the rule: when one of us gets a loose puck, the nearest man gets below him, and the first pass goes back, not up. Then we break out: D-to-D, wall, middle, and we come out together. Now it’s a three-on-two and we attack it. Centre, move it wide to the left winger early. Wingers, hit their line together. Their D will back up through the middle. Left wing, the second the centre crosses the blue line, drop it back to him and keep your feet moving to the dot. Centre, one touch, straight back to him. Right wing, you go to the back door, and now their D is stuck: step up on the centre or stay with you. Left wing, take it at the dot, one stride, and put it across. One-timer.",
   rep: [
-    "Five of ours against three forecheckers and two D. Coach drops the puck and bats it to the boards so it’s a scramble, not a clean win.",
+    "Five on five. Line up the way we did in the game: both wingers inside, one D in the corner behind the draw, one at the net. Coach drops the puck and bats it to the boards so it’s a scramble, not a clean win.",
     "Break out as five, then play the 3-on-2 at the other end: wide to LW, drop to C at the blue line, one touch back to LW at the dot, across to RW, one-timer.",
     "Walk it once with no defenders so everyone knows the three passes. Then go live. Run it from both dots so the right winger starts it too."
   ],

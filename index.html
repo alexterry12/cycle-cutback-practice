@@ -99,6 +99,59 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 
 .plan button[aria-selected="true"] .clock, .plan button[aria-selected="true"] .min { color: inherit; opacity: .72; }
 @media (max-width: 720px) { .plan { display: grid; grid-template-columns: 1fr 1fr; } .plan button:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
+/* section switch, and the mistake / fix switch on a game fix */
+.sect { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sect button {
+  text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 9px 14px 10px; display: flex; flex-direction: column; gap: 0; min-width: 0;
+}
+.sect b { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.1; text-transform: uppercase; letter-spacing: .03em; }
+.sect i { font-style: normal; font-size: 14px; color: var(--muted); }
+.sect button[aria-pressed="true"] { background: var(--sel-bg); border-color: var(--sel-bg); color: var(--sel-fg); }
+.sect button[aria-pressed="true"] i { color: inherit; opacity: .72; }
+.plan.fixes .nm { font-size: 18px; }
+@media (max-width: 720px) {
+  .plan.fixes { grid-template-columns: 1fr 1fr 1fr; }
+  .plan.fixes button { padding: 7px 9px 8px; }
+  .plan.fixes button:last-child:nth-child(odd) { grid-column: auto; }
+  .plan.fixes .nm { font-size: 16px; }
+  .plan.fixes .min { display: none; }
+  .sect b { font-size: 19px; }
+  .sect button { padding: 8px 11px 9px; }
+}
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.modes[hidden] { display: none; }
+.modes button {
+  height: 48px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: .05em; text-transform: uppercase;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+}
+.modes button span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; font-size: 15px; line-height: 20px; text-align: center; letter-spacing: 0; }
+.modes button[data-m="clip"][aria-pressed="true"] { background: var(--line-red); border-color: var(--line-red); color: #fff; }
+.modes button[data-m="fix"][aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.clip { display: none; flex-direction: column; gap: 16px; }
+.board-col.mode-clip .clip { display: flex; }
+.board-col.mode-clip .board, .board-col.mode-clip .caption, .board-col.mode-clip .controls, .board-col.mode-clip #scrub, .board-col.mode-clip .legend { display: none; }
+.clip-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); }
+.clip-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.clip-alt { font-size: 14px; margin-top: -8px; }
+.clip-alt a { color: var(--accent-text); font-weight: 600; text-underline-offset: 3px; }
+.clip-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; text-decoration: none;
+  background: var(--band-bg); color: #fff; border-radius: 8px; padding: 22px 20px; border-left: 6px solid var(--line-red);
+}
+.clip-card svg { width: 58px; height: 58px; }
+.clip-card circle { fill: var(--accent); }
+.clip-card path { fill: var(--accent-ink); }
+.clip-card span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.clip-card b { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.05; text-transform: uppercase; letter-spacing: .03em; color: var(--band-fg); }
+.clip-card i { font-style: normal; font-size: 16px; color: var(--band-sub); }
+.clip-what p { font-size: 19px; line-height: 1.4; font-weight: 500; max-width: 60ch; }
+.clip-what h3 { color: var(--line-red); }
+.clip .btn.primary { align-self: flex-start; height: 50px; padding: 0 18px; font-size: 16px; }
+.modes button { white-space: nowrap; }
+@media (max-width: 480px) { .modes button { font-size: 15px; gap: 6px; letter-spacing: .02em; } .modes button span { width: 21px; height: 21px; font-size: 13px; line-height: 17px; } }
+
 /* main */
 .drill { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 30px; align-items: start; }
 @media (max-width: 920px) { .drill { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
@@ -159,6 +212,7 @@ body.fs-on { overflow: hidden; }
 .legend .s { stroke: var(--fwd); fill: none; stroke-width: 1.6; stroke-linecap: round; }
 .legend .f { fill: var(--fwd); }
 .legend .d { fill: var(--def); }
+.legend .x { fill: var(--ice); stroke: var(--line-red); stroke-width: 2.4; }
 
 /* notes */
 .notes { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
@@ -206,6 +260,10 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter
 .tF text { fill: var(--fwd-text); }
 .tD rect { fill: var(--def); stroke: var(--ice); stroke-width: 2.5; }
 .tD text { fill: var(--def-text); }
+.tX circle { fill: var(--ice); stroke: var(--line-red); stroke-width: 4.5; }
+.tX text { fill: var(--line-red); font-size: 23px; }
+.k-X path { stroke: var(--line-red); stroke-width: 2.4; opacity: .6; }
+.k-X polygon { fill: var(--line-red); opacity: .6; }
 .tG rect { fill: var(--ice); stroke: var(--boards); stroke-width: 3; }
 .tG text, .tC text { fill: var(--ink); }
 .tC circle { fill: var(--ice); stroke: var(--muted); stroke-width: 3; stroke-dasharray: 7 5; }
@@ -214,6 +272,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter
 .puck .core { fill: var(--puck); }
 .routes { transition: opacity .25s; }
 .routes.future { opacity: .14; }
+#rink.solo .routes.future { opacity: 0; }
 .routes path { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .k-F path, .k-P path { stroke: var(--fwd); }
 .k-F polygon, .k-P polygon { fill: var(--fwd); }
@@ -250,6 +309,10 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter
 </div>
 
 <div class="page">
+  <div class="sect" id="sect" role="group" aria-label="Section">
+    <button type="button" data-s="drill" aria-pressed="true"><b>Practice drills</b><i>Cycle and cutback</i></button>
+    <button type="button" data-s="fix" aria-pressed="false"><b>Game fixes</b><i>From the Penguins game</i></button>
+  </div>
   <nav class="plan" id="plan" role="tablist" aria-label="Practice plan"></nav>
 
   <main class="drill">
@@ -259,6 +322,11 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter
         <h2 id="d-name"></h2>
         <p class="purpose" id="d-purpose"></p>
       </div>
+      <div class="modes" id="modes" role="group" aria-label="Mistake or fix" hidden>
+        <button type="button" data-m="clip" aria-pressed="true"><span>1</span>What happened</button>
+        <button type="button" data-m="fix" aria-pressed="false"><span>2</span>The fix</button>
+      </div>
+      <div class="clip" id="clip"></div>
       <div class="board"><svg id="rink" role="img" aria-label="Animated rink diagram of the drill"></svg></div>
       <div class="caption"><span class="n" id="cap-n">1</span><p id="cap"></p></div>
       <div class="controls">
@@ -276,6 +344,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter
       <ul class="legend" aria-label="Diagram key">
         <li><svg class="tk" viewBox="0 0 18 18" aria-hidden="true"><circle class="f" cx="9" cy="9" r="8"/></svg>Forward</li>
         <li><svg class="tk" viewBox="0 0 18 18" aria-hidden="true"><rect class="d" x="1.5" y="1.5" width="15" height="15" rx="3"/></svg>Defender</li>
+        <li><svg class="tk" viewBox="0 0 18 18" aria-hidden="true"><circle class="x" cx="9" cy="9" r="7"/></svg>Opponent</li>
         <li><svg viewBox="0 0 40 16" aria-hidden="true"><path class="s" d="M2 8H33"/><path class="f" d="M38 8l-7-3.4v6.8z"/></svg>Skate</li>
         <li><svg viewBox="0 0 40 16" aria-hidden="true"><path class="s" d="M2 8q3.5-7 7 0t7 0 7 0 7 0h3"/><path class="f" d="M38 8l-7-3.4v6.8z"/></svg>Skate with puck</li>
         <li><svg viewBox="0 0 40 16" aria-hidden="true"><path class="s" stroke-dasharray="5 4" d="M2 8H32"/><path class="f" d="M38 8l-7-3.4v6.8z"/></svg>Pass</li>
@@ -286,7 +355,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter
     <section class="notes" id="notes" aria-label="Coaching notes"></section>
   </main>
 
-  <footer class="foot">Diagram timing is compressed so the room can see the whole pattern in a few seconds.</footer>
+  <footer class="foot">Diagram timing is compressed so the room can see the whole pattern in a few seconds. Game clips are from the High Button Sports broadcast of the Penguins game.</footer>
 </div>
 
 <script>
@@ -536,6 +605,265 @@ const DRILLS = [
     { url: "https://icehockeysystems.com/node/2676626", title: "Coyle cutback off wall retrieval below goal line", by: "Ice Hockey Systems · NHL clip" },
     { url: "https://icehockeysystems.com/node/2548491", title: "Garland’s cutbacks below goal line lead to a goal", by: "Ice Hockey Systems · NHL clip" }
   ]
+},
+
+/* ---------- game fixes: the real clip from the Penguins game, then the right play ---------- */
+{
+  id: "fix-1", fix: true, name: "Win the Draw, Go D-to-D", short: "Icing off a won draw", tag: "Game fix 1 · icing off a draw we won",
+  purpose: "We won the faceoff in our own end and iced it anyway. Here is what to do with a won draw.",
+  clip: { s: 3436, e: 3458,
+    what: "We win the draw clean in our own end. The puck goes straight down the ice. Icing, and the faceoff comes right back into our end.",
+    watch: ["Watch right after the draw: do we have time to make a play?", "Same thing happened earlier in the period, at 50:22.", "At least five icings on the night."] },
+  view: { x0: 0, x1: 85, y1: 92 }, T: 9,
+  steps: [
+    { t1: 2.0, text: "C wins it back to D1. Nobody fires it down the ice. D2 is already on his way behind the net." },
+    { t1: 4.6, text: "D1 goes D-to-D behind the net. Their forecheck is all on the faceoff side, so D2 has time. RW gets to the far wall. C swings low, underneath the puck." },
+    { t1: 6.0, text: "D2 moves it up the wall to RW, on the tape. RW bumps it straight to C, who is coming underneath with speed." },
+    { t1: 9, text: "C carries it out with LW joining. Out with the puck. No icing." }
+  ],
+  actors: [
+    { id: "G", kind: "G", path: [[0,41.5,13.8],[2.4,41.5,13.8],[3.6,43.8,13.8],[9,43.8,13.8]] },
+    { id: "X1", kind: "X", path: [[0,20.5,33.8],[0.9,20.5,33.8],[1.6,17.5,27],[2.2,16.5,21.5],[3.0,17.5,24],[4.2,27,28],[5.6,40,36],[7,50,48],[9,55,64]] },
+    { id: "X2", kind: "X", path: [[0,6.5,34.7],[1.2,6.5,34.7],[2.4,5.5,40],[4,9,48],[6,20,58],[9,32,72]] },
+    { id: "X3", kind: "X", path: [[0,34.5,34.7],[1.4,34.5,34.7],[2.4,40,32.5],[3.3,48,28],[4.2,56,23],[4.8,58,22],[6,60,30],[9,62,46]] },
+    { id: "D1", kind: "D", path: [[0,13.5,19.5],[0.9,13.5,19.5],[2.0,15.5,15],[3.2,22,17],[4.5,33,18],[6,37,20],[9,37,24]] },
+    { id: "D2", kind: "D", path: [[0,37,21.5],[0.7,37,21.5],[1.4,45,20],[2.0,52,15],[2.6,55,9.5],[3.2,55.5,8.5],[3.6,57,10.5],[4.4,62,17],[5.2,64.5,21],[9,60,24]] },
+    { id: "LW", kind: "F", path: [[0,6.5,27.3],[1.2,6.5,27.3],[2.4,10,34],[3.6,18,44],[4.8,28,54],[6.0,36,64],[7.2,40,76],[9,42,89]] },
+    { id: "RW", kind: "F", path: [[0,34.5,27.3],[1.0,34.5,27.3],[1.8,44,30],[2.6,58,34],[3.4,71,38],[4.2,79,41],[5.2,80,43],[5.6,80,44],[7.2,77,56],[8.1,74,70],[9,72,84]] },
+    { id: "C", kind: "F", path: [[0,20.5,28.2],[0.8,20.5,28.2],[1.8,25,24.5],[2.8,34,23],[3.8,45,25],[4.8,55,31],[5.6,61,38],[6.3,65,45.5],[7.2,64,58],[8.1,60,72],[9,57,86]] }
+  ],
+  puck: [
+    { t: 0, at: [20.5, 31] },
+    { t: 0.5, to: "D1", dur: 0.4, kind: "pass" },
+    { t: 2.0, to: "D2", via: [40, 2.6], dur: 0.65, kind: "pass" },
+    { t: 4.6, to: "RW", dur: 0.6, kind: "pass" },
+    { t: 5.5, to: "C", dur: 0.45, kind: "pass" }
+  ],
+  callouts: [{ t0: 7.4, t1: 9, x: 28, y: 44, text: "OUT WITH THE PUCK" }],
+  say: "We won that draw and gave it right back. A won draw in our end is a set play. Centre, win it back to the boards-side D. D2, the second the puck drops you go behind the net. D-to-D. Their forecheck is all on the faceoff side, so the far side is open. Winger gets to the far wall, centre swings low under the puck. Wall, bump to the middle, and we skate it out.",
+  rep: [
+    "Five of ours against three forecheckers. Coach drops the puck and our centre wins it back.",
+    "Left dot, then right dot. Walk it once, then full speed.",
+    "Score it: skating it over the blue line is a point. An icing is a point for the other line. First to five."
+  ],
+  cues: [
+    "D2 goes on the drop of the puck. If he waits to see who won it, he’s late.",
+    "C: after the draw, stay low and get under the puck. Don’t fly the zone.",
+    "RW: get to the wall with your back to the boards so you can see the bump.",
+    "If D2 is covered, D1 skates it or uses the wall. He still never ices it."
+  ]
+},
+{
+  id: "fix-2", fix: true, name: "Up the Wall, Bump to the Middle", short: "Glass-and-out", tag: "Game fix 2 · the first goal against",
+  purpose: "A glass-and-out gave the puck straight back and it was in our net seconds later.",
+  clip: { s: 5250, e: 5276,
+    what: "We try to go off the glass and out. Their D keeps it, they come straight back in, and score. 1–0.",
+    watch: ["Count it: about 12 seconds from the glass-out to the goal.", "Look at where our forwards are when the puck goes up the glass.", "Glass-and-out is a change of possession, not a breakout."] },
+  view: { x0: 0, x1: 85, y1: 92 }, T: 7.5,
+  steps: [
+    { t1: 2.2, text: "D1 has it in the corner with a forechecker on him. Their D is sitting at the blue line waiting for the glass-out. LW comes back down the wall to the hashmarks so he’s a real target. C comes low." },
+    { t1: 3.0, text: "D1 puts it on LW’s tape, hard and flat along the wall. Their D pinches down on LW." },
+    { t1: 4.2, text: "LW doesn’t hold it. One touch, straight to C underneath him." },
+    { t1: 7.5, text: "C is already moving. He’s out through the middle with the puck, their D is caught pinching, and RW is going with him." }
+  ],
+  actors: [
+    { id: "G", kind: "G", path: [[0,40.8,13.6],[7.5,40.8,13.6]] },
+    { id: "X1", kind: "X", path: [[0,24,30],[1.0,17.5,24],[2.0,14.5,21.5],[3.0,13.5,23],[7.5,20,40]] },
+    { id: "X2", kind: "X", path: [[0,36,34],[2,32,29],[4,30,34],[7.5,34,52]] },
+    { id: "X3", kind: "X", path: [[0,7,71],[2.0,7,69],[2.8,6.5,58],[3.4,5.5,50],[4.2,5,47],[7.5,10,52]] },
+    { id: "D1", kind: "D", path: [[0,11,13],[1.0,10,15],[2.0,9.5,18],[3.2,12,18],[7.5,30,20]] },
+    { id: "D2", kind: "D", path: [[0,38,20],[7.5,38,22]] },
+    { id: "LW", kind: "F", path: [[0,5,57],[1.2,4.6,48],[2.2,4.6,40.5],[3.0,4.8,39],[4.0,10,41],[5.5,17,56],[7.5,22,80]] },
+    { id: "RW", kind: "F", path: [[0,62,40],[2,60,44],[3.4,58,52],[5,54,66],[7.5,52,88]] },
+    { id: "C", kind: "F", path: [[0,40,27],[1.0,31,24.5],[2.0,22.5,27],[2.8,17.5,34],[3.4,17,41.5],[4.2,20.5,52],[5.2,27,64],[6.3,32.5,75],[7.5,36,86]] }
+  ],
+  puck: [
+    { t: 0, carry: "D1" },
+    { t: 2.2, to: "LW", dur: 0.55, kind: "pass" },
+    { t: 3.0, to: "C", dur: 0.4, kind: "pass" }
+  ],
+  callouts: [{ t0: 2.9, t1: 3.7, x: 34, y: 44, text: "ONE TOUCH", flash: true }],
+  say: "Glass-and-out is not a breakout. It gives them the puck, and that’s how the first goal went in. Their D was standing at the line waiting for it. So we use that. Winger, come back down to the hashmarks and give your D a target. D, put it on his tape. Winger, one touch to the centre underneath you. Their D pinched on the winger, so now he’s caught and we’re gone the other way.",
+  rep: [
+    "D in the corner with a puck, winger on the hashmarks, centre starts at the net. One forechecker on the D.",
+    "D to the winger, one touch to the centre, centre skates it over the blue line.",
+    "Once it’s clean, add a D pinching on the winger. Both sides. Any puck off the glass, the rep doesn’t count."
+  ],
+  cues: [
+    "LW: the hashmarks, not the blue line. If you’re at the blue line, the pass is 60 feet and their D eats it.",
+    "The bump is one touch. If you stop it, you’re getting hit.",
+    "C: be moving before the puck gets to the winger, and stay below him.",
+    "D1: if the winger is covered, the next look is behind the net to D2. Glass is last."
+  ]
+},
+{
+  id: "fix-3", fix: true, name: "Reverse It", short: "D turnovers", tag: "Game fix 3 · turnovers on the retrieval",
+  purpose: "Our D went back for dump-ins alone, got hit, and turned it over in front of our own net.",
+  clip: { s: 2630, e: 2652,
+    what: "Dump-in. Our D goes back for it by himself with a forechecker coming. He turns it over right in front and our goalie has to make a big save.",
+    watch: ["Watch the other D. Where is he, and is he calling anything?", "Our D turned it over under pressure at least five times. Three became Penguins chances.", "The D with the puck can’t see behind him. His partner can."] },
+  view: { x0: 0, x1: 85, y1: 80 }, T: 8,
+  steps: [
+    { t1: 2.0, text: "Dump-in. D1 goes back for it with a forechecker right on him. D2 goes back with him. D2 is D1’s eyes." },
+    { t1: 3.3, text: "D1 picks it up and takes it behind the net. The forechecker chases him. D2 yells REVERSE." },
+    { t1: 4.9, text: "D1 banks it back off the boards, the way he came. The forechecker is going the wrong way and D2 picks it up with nobody on him." },
+    { t1: 8, text: "D2 hits C swinging low and we’re out. D1 took the hit to make the play, and it never touched the glass." }
+  ],
+  actors: [
+    { id: "G", kind: "G", path: [[0,42.5,13.8],[8,42.5,13.8]] },
+    { id: "X1", kind: "X", path: [[0,36,58],[1.0,27,40],[1.8,20,25],[2.4,18,15.5],[3.0,18.5,8.5],[3.6,25.5,6.5],[4.2,30.5,7.5],[5,31,11],[8,30,26]] },
+    { id: "X2", kind: "X", path: [[0,50,62],[2,44,48],[3.5,40,36],[4.5,38,30],[6,34,34],[8,34,50]] },
+    { id: "D1", kind: "D", path: [[0,26,44],[1.0,19,28],[1.8,13,14.5],[2.4,17,9.5],[3.0,23,5.8],[3.6,31,5],[4.2,36,6],[5.0,37.5,9.5],[8,36,20]] },
+    { id: "D2", kind: "D", path: [[0,52,44],[1.2,45,30],[2.2,36,22],[3.0,27,16],[3.6,20,11.5],[3.9,18,10.5],[4.6,14,15],[5.2,12,20],[8,24,22]] },
+    { id: "LW", kind: "F", path: [[0,10,60],[2,6,50],[4,5,42],[5.4,6,44],[6.5,10,56],[8,14,74]] },
+    { id: "RW", kind: "F", path: [[0,70,56],[3,72,46],[5,68,50],[8,60,74]] },
+    { id: "C", kind: "F", path: [[0,44,50],[1.5,42,38],[3.0,36,29],[4.2,28,26.5],[5.0,22.5,29],[5.4,21,33],[6.2,22,45],[7.1,26,60],[8,30,76]] }
+  ],
+  puck: [
+    { t: 0, at: [15.5, 9.5] },
+    { t: 2.0, carry: "D1" },
+    { t: 3.3, to: "D2", via: [25, 1.4], dur: 0.55, kind: "pass" },
+    { t: 4.9, to: "C", dur: 0.5, kind: "pass" }
+  ],
+  callouts: [{ t0: 2.3, t1: 3.4, x: 22, y: 33, text: "REVERSE!", flash: true }],
+  say: "When their forechecker is on our D’s back, he can’t see anything. So his partner has to be his eyes. D2, you go back with him, not to the front of the net, and you call it out loud. If the forechecker is chasing hard, you yell reverse. D1, take it behind the net, then bank it back the way you came. The forechecker is skating the wrong way and D2 has it with time.",
+  rep: [
+    "Coach dumps it in. One D pair goes back, one forechecker chases from the blue line.",
+    "D2 has to call it out loud, every rep: ‘reverse’ if the forechecker is chasing, ‘wheel’ if he’s late. No call, do it again.",
+    "Add a second forechecker and the forwards once the call is automatic."
+  ],
+  cues: [
+    "D1: shoulder check before you touch it. Know which side he’s coming from.",
+    "The reverse goes off the boards, soft. Not across the front of the net.",
+    "D2: loud. One word. He’s getting hit, he can’t hear a sentence.",
+    "D1 takes the hit to make the play. That’s the job."
+  ]
+},
+{
+  id: "fix-4", fix: true, name: "Box Out, Rebound to the Corner", short: "Rebounds, our net", tag: "Game fix 4 · the second goal against",
+  purpose: "Two of their three goals were rebounds lying in front of our net.",
+  clip: { s: 7462, e: 7494,
+    what: "They bring it out from behind our net to the front. Our goalie makes the first save. The rebound sits in front and they put it in. 2–0.",
+    watch: ["After the first save, who gets to the puck first?", "Is their man in front tied up, or free?", "Their third goal, four minutes later, went in the same way."] },
+  view: { x0: 0, x1: 85, y1: 72 }, T: 7.5,
+  steps: [
+    { t1: 2.0, text: "Their shooter comes off the wall. D2, you have the man in front: body between him and the net, stick under his stick, and move him out. D1 owns the low slot." },
+    { t1: 3.0, text: "Shot. Our goalie makes the save and the rebound sits there. Their man in front can’t get to it, because D2 has him tied up." },
+    { t1: 5.7, text: "D1 gets there first. He does not shovel it back into the slot. He takes it to the corner, away from the middle." },
+    { t1: 7.5, text: "Now it’s a normal breakout. Up the wall to LW, and out." }
+  ],
+  actors: [
+    { id: "G", kind: "G", path: [[0,40.6,13.4],[7.5,40.8,13.6]] },
+    { id: "X1", kind: "X", path: [[0,10,40],[1.0,15,36],[2.0,21,32.5],[7.5,22,33]] },
+    { id: "X2", kind: "X", path: [[0,47,23.5],[1.2,47.5,24],[2.2,50,26.5],[7.5,51,28]] },
+    { id: "D1", kind: "D", path: [[0,29.5,15.5],[2.4,29.5,15.5],[2.9,31,17],[3.6,26,12.5],[4.4,17,11],[5.0,12,13.5],[5.6,10,17],[7.5,22,20]] },
+    { id: "D2", kind: "D", path: [[0,45,18.5],[1.2,45.5,19],[2.2,47.5,21.5],[7.5,48,22.5]] },
+    { id: "LW", kind: "F", path: [[0,8,62],[3.6,7,56],[5.0,5,44],[5.7,4.8,41],[6.4,5.5,45],[7.5,9,60]] },
+    { id: "RW", kind: "F", path: [[0,52,48],[4,50,44],[7.5,46,58]] },
+    { id: "C", kind: "F", path: [[0,12,46],[1.0,14,41],[2.0,18.5,37],[3,21,37],[7.5,24,46]] }
+  ],
+  puck: [
+    { t: 0, carry: "X1" },
+    { t: 2.0, to: [40.4, 14.9], dur: 0.42, kind: "shot" },
+    { t: 2.42, to: [33.2, 18.6], dur: 0.3, kind: "pass" },
+    { t: 2.98, carry: "D1" },
+    { t: 5.7, to: "LW", dur: 0.5, kind: "pass" }
+  ],
+  callouts: [
+    { t0: 0.9, t1: 2.4, x: 65, y: 18, text: "BOX OUT", flash: true },
+    { t0: 3.3, t1: 5.2, x: 27, y: 23, text: "TO THE CORNER" }
+  ],
+  say: "Our goalie stopped the first shot on both of those goals. We lost the second puck. Two jobs. D2: you own the man in front. Get between him and the net, stick under his stick, and move him out so he can’t reach a rebound. D1: you own the puck. First one to it, and it goes to the corner. Never back through the middle.",
+  rep: [
+    "One of our D and one forward battle at the top of the crease. A second D waits low. Shooter on the wall with pucks.",
+    "Shot, then play the rebound live for five seconds.",
+    "D win by getting it to the corner or out. The forward wins by scoring. Loser does five pushups."
+  ],
+  cues: [
+    "D2: find his stick first, then his body. A free stick scores.",
+    "Don’t screen your own goalie. Move the man out to the side, not back into the crease.",
+    "D1: rebound goes to the corner or up the wall. If in doubt, eat it for a whistle.",
+    "Forwards: when the shot goes, find a man. Don’t watch the puck."
+  ]
+},
+{
+  id: "fix-5", fix: true, name: "Stop at the Net", short: "Rebounds, their net", tag: "Game fix 5 · chances we didn’t finish",
+  purpose: "We had rebounds lying in front of their net and nobody stopped there to put them in.",
+  clip: { s: 7702, e: 7736,
+    what: "A good chance for us in the third: shot, save, and the rebound is right there. We can’t get a stick on it. Fourteen seconds later it’s in our net. 3–0.",
+    watch: ["When the shot goes, how many of ours are at the net, stopped?", "Same story in the second period, at 1:32:19.", "We were shut out with rebounds lying in the crease."] },
+  view: { x0: 0, x1: 85, y1: 80 }, T: 6,
+  steps: [
+    { t1: 2.8, text: "F1 brings it down the wall. F2 drives the middle lane hard, straight at the far post. F3 stays high." },
+    { t1: 3.8, text: "F1 shoots low, at the far pad. That’s a pass off the goalie. F2 does not fly by the net. He stops at the far post with his stick on the ice." },
+    { t1: 6, text: "The rebound comes right to him and he puts it in. F3 is still in the high slot for anything that pops out." }
+  ],
+  actors: [
+    { id: "G", kind: "G", path: [[0,41.5,13.8],[3.4,41.5,13.8],[3.9,43.2,13.6],[6,43.5,13.6]] },
+    { id: "X1", kind: "X", path: [[0,24,58],[1.0,24.5,47],[2.0,27,39],[2.8,30.5,35],[3.4,32.5,34],[6,33,33]] },
+    { id: "X2", kind: "X", path: [[0,44,40],[1.0,44,31],[2.0,44,24.5],[3,44,21.5],[6,44,22]] },
+    { id: "F3", kind: "F", path: [[0,60,78],[1.5,54,62],[3,46,47],[4,43,43],[6,43,42]] },
+    { id: "F2", kind: "F", path: [[0,46,74],[1.0,47,58],[2.0,48.5,42],[2.8,49.5,28],[3.3,49.8,21.5],[3.6,49.8,20.5],[4.3,49.6,19.6],[6,49.6,19.6]] },
+    { id: "F1", kind: "F", path: [[0,9,72],[1.0,10.5,58],[2.0,14,45],[2.8,19,36],[3.4,22,33],[6,24,34]] }
+  ],
+  puck: [
+    { t: 0, carry: "F1" },
+    { t: 3.4, to: [43.6, 14.6], dur: 0.4, kind: "shot" },
+    { t: 3.8, to: [49, 16.3], dur: 0.3, kind: "pass" },
+    { t: 4.4, to: [44.6, 10.2], dur: 0.25, kind: "shot" }
+  ],
+  callouts: [{ t0: 3.0, t1: 4.4, x: 69, y: 24, text: "STOP AT THE NET", flash: true }],
+  say: "We got shut out with pucks lying in their crease. That’s not bad luck, it’s nobody standing there. Shooter: if you don’t have a clear look, shoot low at the far pad. That’s a pass. Net man: drive the far post and stop. Stick on the ice. If you skate past the net, you’re behind the play when the rebound comes out. Third man stays high.",
+  rep: [
+    "Same net-front battle as Fix 4, from the forwards’ side.",
+    "The shooter has to shoot low, far pad. The net-front forward has to be stopped at the post when the puck gets there.",
+    "If he skates past the net, the rep doesn’t count. First line to five rebound goals."
+  ],
+  cues: [
+    "Far pad, low. A high shot is a glove save and a whistle.",
+    "Stop at the post. Snow on the goalie’s pads.",
+    "Stick on the ice before the shot, not after.",
+    "F3: high slot. You’re the next shot and the first man back."
+  ]
+},
+{
+  id: "fix-6", fix: true, name: "2-on-1: Shoot It", short: "2-on-1s", tag: "Game fix 6 · odd-man rushes",
+  purpose: "Two 2-on-1s in the first period. Both ended with a pass picked off and no shot.",
+  clip: { s: 3364, e: 3386,
+    what: "Two-on-one for us. We try the pass across, their D picks it off, and they go the other way with it.",
+    watch: ["Watch their D. Does he take the shooter or the pass?", "The other one is at 1:06:38, shorthanded. Same result.", "Two odd-man rushes, zero shots."] },
+  view: { x0: 0, x1: 85, y1: 100 }, T: 6,
+  steps: [
+    { t1: 3.0, text: "Two-on-one. F1 has it in his lane, F2 stays wide in his. Don’t drift together. Make the D cover both lanes." },
+    { t1: 4.3, text: "Read the D’s stick. If it’s in the passing lane, the pass isn’t there. Don’t force it. Both passes in the game got picked off right here." },
+    { t1: 4.9, text: "F1 shoots from the dot. Low, far pad. F2 keeps skating to the far post with his stick on the ice." },
+    { t1: 6, text: "Rebound, tap-in. Worst case it’s a shot on net and a whistle. It’s never a turnover going the other way." }
+  ],
+  actors: [
+    { id: "G", kind: "G", path: [[0,41.3,13.8],[4.3,41.3,13.8],[4.8,43.3,13.6],[6,43.5,13.6]] },
+    { id: "X1", kind: "X", path: [[0,42,82],[1.0,42,68],[2.0,42.5,54],[3.0,43.5,42],[3.8,45,32],[4.5,46,25.5],[6,46,24.5]] },
+    { id: "F2", kind: "F", path: [[0,62,97],[1.0,61,82],[2.0,60,66],[3.0,58,50],[3.8,54.5,36],[4.5,51,24.5],[4.9,50.2,20.2],[6,50,19.5]] },
+    { id: "F1", kind: "F", path: [[0,22,97],[1.0,22,82],[2.0,22,66],[3.0,23,50],[3.8,25,38.5],[4.3,26.5,33.5],[6,29,29.5]] }
+  ],
+  puck: [
+    { t: 0, carry: "F1" },
+    { t: 4.3, to: [43.7, 14.6], dur: 0.4, kind: "shot" },
+    { t: 4.7, to: [49, 16], dur: 0.3, kind: "pass" },
+    { t: 5.25, to: [44.7, 10.2], dur: 0.22, kind: "shot" }
+  ],
+  callouts: [{ t0: 3.1, t1: 4.3, x: 42.5, y: 62, text: "D TAKES THE PASS: SHOOT", flash: true }],
+  say: "On a two-on-one, the D picks one thing to take away. Almost every time, it’s the pass. So the rule for the next two weeks is simple: puck carrier, you shoot, unless the D comes all the way out to you. Low, far pad. Partner, drive the far post, stick on the ice, and you get the rebound. A shot is never a turnover.",
+  rep: [
+    "2-on-1s from the red line against one D.",
+    "Rule: the puck carrier shoots unless the D comes all the way to him.",
+    "A pass that gets picked off, both forwards skate. Keep score: shots on net out of ten rushes."
+  ],
+  cues: [
+    "Stay in your lanes. Two forwards skating side by side is a 1-on-1.",
+    "Decide by the top of the circles. After that it’s a shot.",
+    "F2: far post, stick down, and stop there.",
+    "If the D does come to you, the pass goes early and flat, before the dots."
+  ]
 }
 ];
 
@@ -647,7 +975,7 @@ if (typeof document !== "undefined") (function () {
   const svg = $("rink"), planEl = $("plan"), notesEl = $("notes"), scrub = $("scrub");
   const u = v => (v * 10).toFixed(1);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const st = { di: 0, t: 0, playing: false, stopAt: 0, focus: 0, rate: 0.75, started: false, loopOK: false };
+  const st = { mode: "fix", di: 0, t: 0, playing: false, stopAt: 0, focus: 0, rate: 0.75, started: false, loopOK: false };
   let cur = DRILLS[0], groups = [], coEls = [], optEls = [], puckEl = null, raf = 0, last = 0, wake = null;
 
   const RINK =
@@ -702,7 +1030,7 @@ if (typeof document !== "undefined") (function () {
     const poss = possession(d), out = d.steps.map(() => "");
     d.steps.forEach((s, si) => {
       d.actors.forEach(a => {
-        if (a.kind !== "F" && a.kind !== "D") return;
+        if (a.kind !== "F" && a.kind !== "D" && a.kind !== "X") return;
         const mine = poss[a.id] || [], cuts = [s.t0, s.t1];
         mine.forEach(r => r.forEach(t => { if (t > s.t0 + 0.02 && t < s.t1 - 0.02) cuts.push(t); }));
         cuts.sort((x, y) => x - y);
@@ -745,6 +1073,7 @@ if (typeof document !== "undefined") (function () {
     const open = '<g class="tok t' + a.kind + '" data-id="' + a.id + '">';
     if (a.kind === "F") return open + '<circle r="27"/><text dy=".35em">' + a.id + "</text></g>";
     if (a.kind === "D") return open + '<rect x="-25" y="-25" width="50" height="50" rx="9"/><text dy=".35em">' + a.id + "</text></g>";
+    if (a.kind === "X") return open + '<circle r="25"/><text dy=".35em">' + a.id + "</text></g>";
     if (a.kind === "G") return open + '<rect x="-27" y="-18" width="54" height="36" rx="18"/><text dy=".35em">G</text></g>';
     return open + '<circle r="25"/><text dy=".35em">C</text></g>';
   }
@@ -757,7 +1086,7 @@ if (typeof document !== "undefined") (function () {
     (d.labels || []).forEach(l => { h += '<text class="rlabel" x="' + u(l.x) + '" y="' + u(l.y) + '">' + esc(l.text) + "</text>"; });
     (d.statics || []).forEach(p => { h += '<circle class="q" cx="' + u(p[0]) + '" cy="' + u(p[1]) + '" r="24"/>'; });
     h += buildRoutes(d);
-    const order = { C: 0, G: 1, D: 2, F: 3 };
+    const order = { C: 0, G: 1, X: 2, D: 3, F: 4 };
     d.actors.slice().sort((a, b) => order[a.kind] - order[b.kind]).forEach(a => { h += token(a); });
     h += '<g class="puck"><circle class="halo" r="15"/><circle class="core" r="7.5"/></g>';
     (d.callouts || []).forEach((c, ci) => {
@@ -768,6 +1097,7 @@ if (typeof document !== "undefined") (function () {
         '<text x="' + u(c.x) + '" y="' + u(c.y) + '" dy=".36em">' + esc(c.text) + "</text></g>";
     });
     svg.innerHTML = h;
+    svg.classList.toggle("solo", !!d.fix);
     d.actors.forEach(a => { a.el = svg.querySelector('[data-id="' + a.id + '"]'); });
     puckEl = svg.querySelector(".puck");
     groups = Array.from(svg.querySelectorAll(".routes"));
@@ -796,7 +1126,7 @@ if (typeof document !== "undefined") (function () {
     $("cap").textContent = d.steps[st.focus].text;
     $("play-tx").textContent = st.playing ? "Pause" : atEnd ? "Replay" : "Play";
     $("play-ic").setAttribute("d", st.playing ? "M3.5 2.2h3.2v11.6H3.5zM9.3 2.2h3.2v11.6H9.3z" : "M4 2.2v11.6L13.5 8z");
-    groups.forEach((g, i) => g.classList.toggle("future", cur.focusOnly ? i !== st.focus : st.started && i > st.focus));
+    groups.forEach((g, i) => g.classList.toggle("future", (cur.focusOnly || cur.fix) ? i !== st.focus : st.started && i > st.focus));
     notesEl.querySelectorAll(".seq button").forEach((b, i) => { if (i === st.focus) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
   }
 
@@ -855,11 +1185,61 @@ if (typeof document !== "undefined") (function () {
   const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   function renderNotes() {
     const d = cur;
+    if (d.fix) {
+      notesEl.innerHTML =
+        '<section class="say"><h3>Say this at the board</h3><p>' + esc(d.say) + "</p></section>" +
+        '<section><h3>The fix, step by step</h3><ol class="seq">' + d.steps.map((s, i) =>
+          '<li><button type="button" data-step="' + i + '"><span class="sn">' + (i + 1) + "</span><span>" + esc(s.text) + "</span></button></li>").join("") + "</ol></section>" +
+        list("Run it at practice", d.rep) +
+        '<details class="more"><summary>Coaching points</summary><div class="cols">' + list("Cues", d.cues) + "</div></details>";
+      return;
+    }
     notesEl.innerHTML =
       '<section class="say"><h3>Say this at the board</h3><p>' + esc(d.say) + "</p></section>" +
       '<section><h3>The sequence</h3><ol class="seq">' + d.steps.map((s, i) =>
         '<li><button type="button" data-step="' + i + '"><span class="sn">' + (i + 1) + "</span><span>" + esc(s.text) + "</span></button></li>").join("") + "</ol></section>" +
       '<details class="more"><summary>Setup and coaching notes</summary><div class="cols">' + list("Setup", d.setup) + list("Cues for the forwards", d.cues) + list(d.dfitTitle || "Where your D fit", d.dfit, "dfit") + list(d.harderTitle || "Make it harder", d.harder) + "</div></details>";
+  }
+
+  const VID = "kzStGEOQP-A";
+  const clipEl = $("clip"), modesEl = $("modes"), sectEl = $("sect"), colEl = document.querySelector(".board-col");
+  const hms = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0"); return h ? h + ":" + String(m).padStart(2, "0") + ":" + x : m + ":" + x; };
+  const canEmbed = (function () { try { return /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname); } catch (e) { return false; } })();
+  const watchUrl = c => "https://www.youtube.com/watch?v=" + VID + "&t=" + c.s + "s";
+
+  function renderClip() {
+    const d = cur, c = d.clip;
+    if (!d.fix || st.mode !== "clip") { clipEl.innerHTML = ""; return; }
+    const frame = canEmbed
+      ? '<div class="clip-frame"><iframe title="Game clip at ' + hms(c.s) + '" src="https://www.youtube.com/embed/' + VID + "?start=" + c.s + "&end=" + c.e + '&rel=0&playsinline=1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+        '<p class="clip-alt"><a href="' + watchUrl(c) + '" target="_blank" rel="noopener">Open this play on YouTube at ' + hms(c.s) + "</a></p>"
+      : '<a class="clip-card" href="' + watchUrl(c) + '" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 14.5v19L34.5 24z"/></svg><span><b>Watch the play</b><i>Opens the game on YouTube at ' + hms(c.s) + "</i></span></a>";
+    clipEl.innerHTML = frame +
+      '<div class="clip-what"><h3>What happened · ' + hms(c.s) + "</h3><p>" + esc(c.what) + "</p></div>" +
+      '<div class="clip-watch"><h3>Watch for</h3><ul class="pts">' + c.watch.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" +
+      '<button class="btn primary" type="button" id="to-fix">Now show the fix<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2v11.6L12.5 8z"/></svg></button>';
+  }
+  function setMode(m) {
+    st.mode = cur.fix ? m : "fix";
+    st.playing = false;
+    colEl.classList.toggle("mode-clip", !!cur.fix && st.mode === "clip");
+    modesEl.hidden = !cur.fix;
+    modesEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === st.mode ? "true" : "false"));
+    renderClip(); ui();
+  }
+  function renderPlan() {
+    const fx = !!cur.fix;
+    let start = 0, n = 0;
+    planEl.classList.toggle("fixes", fx);
+    planEl.innerHTML = DRILLS.map((d, i) => {
+      if (!!d.fix !== fx) return "";
+      n++;
+      const top = fx ? "Fix " + n : "0:" + String(start).padStart(2, "0");
+      const h = '<button type="button" role="tab" data-i="' + i + '" style="--m:' + (fx ? 10 : d.mins) + '" aria-selected="' + (i === st.di ? "true" : "false") + '"><span class="clock">' + top + '</span><span class="nm">' + esc(d.short) + '</span><span class="min">' + (fx ? "Clip at " + hms(d.clip.s) : d.minsLabel) + "</span></button>";
+      start += d.mins || 0;
+      return h;
+    }).join("");
+    sectEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.s === "fix") === fx ? "true" : "false"));
   }
 
   function setDrill(i) {
@@ -868,25 +1248,29 @@ if (typeof document !== "undefined") (function () {
     $("d-tag").textContent = cur.tag; $("d-name").textContent = cur.name; $("d-purpose").textContent = cur.purpose;
     scrub.max = cur.T;
     setRate(cur.slow ? 0.36 : 0.75);
-    planEl.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === i ? "true" : "false"));
-    build(); renderNotes(); draw(); ui();
+    renderPlan();
+    build(); renderNotes(); draw();
+    setMode(cur.fix ? "clip" : "fix");
   }
-
-  let start = 0;
-  planEl.innerHTML = DRILLS.map((d, i) => {
-    const h = '<button type="button" role="tab" data-i="' + i + '" style="--m:' + d.mins + '"><span class="clock">0:' + String(start).padStart(2, "0") + '</span><span class="nm">' + esc(d.short) + '</span><span class="min">' + d.minsLabel + "</span></button>";
-    start += d.mins;
-    return h;
-  }).join("");
 
   planEl.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const i = +b.dataset.i; setDrill(i);
     try { location.hash = DRILLS[i].id; } catch (err) {}
   });
+  sectEl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const fx = b.dataset.s === "fix";
+    if (fx === !!cur.fix) return;
+    const i = DRILLS.findIndex(d => !!d.fix === fx); setDrill(i);
+    try { location.hash = DRILLS[i].id; } catch (err) {}
+  });
+  modesEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
+  clipEl.addEventListener("click", e => { if (e.target.closest("#to-fix")) { setMode("fix"); togglePlay(); } });
   notesEl.addEventListener("click", e => {
     const b = e.target.closest(".seq button"); if (!b) return;
     playStep(+b.dataset.step);
+    if (cur.fix && st.mode !== "fix") setMode("fix");
     if (window.matchMedia("(max-width: 920px)").matches) svg.scrollIntoView({ block: "start", behavior: "smooth" });
   });
   $("play").addEventListener("click", togglePlay);
@@ -907,6 +1291,7 @@ if (typeof document !== "undefined") (function () {
   document.addEventListener("keydown", e => {
     const tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "BUTTON" || tag === "A") return;
+    if (cur.fix && st.mode === "clip") return;
     if (e.key === " ") { e.preventDefault(); togglePlay(); }
     else if (e.key === "ArrowRight") nextStep();
     else if (e.key === "ArrowLeft") prevStep();

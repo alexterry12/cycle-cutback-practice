@@ -668,9 +668,9 @@ const DRILLS = [
     { t1: 8.0, text: "D2 puts it on RW’s tape at the hashmarks. One touch to C, who is coming underneath with speed." },
     { t1: 10.6, text: "Out as five. C in the middle, a winger on each side, both D right behind. It’s a 3-on-2." },
     { t1: 12.6, text: "Attack it. C moves the puck wide to LW early, before their D can step up." },
-    { t1: 16.0, text: "LW and RW hit their line together, C a step behind. LW takes it wide and deep, and their D on that side goes with him. Their other D shades over to cover RW." },
-    { t1: 17.3, text: "LW puts it back up to C in the high slot. Now both their D have to respect the middle, and they step up. LW and RW sink in below the hashmarks, behind them. C one-touches it straight back to LW." },
-    { t1: 18.8, text: "LW doesn’t stop it. One touch across to RW, who is level with him on the other side. One-timer. Goal." }
+    { t1: 16.0, text: "LW and RW hit their line together, C a step behind. LW takes it in to the dot. Their D back up level with each other through the middle of the ice. They don’t chase the wingers." },
+    { t1: 17.3, text: "LW puts it back up to C in the high slot and holds his spot. We’re a triangle: C high, a winger at each dot. Their D on the far side can’t decide whether to step up to C or stay with RW. C one-touches it straight back to LW." },
+    { t1: 18.8, text: "RW is already past his man, going to the back door. LW doesn’t stop it: one touch across. One-timer. Goal." }
   ],
   actors: [
     { id: "G", kind: "G", path: [[0,41.5,186.2],[3.6,41.5,186.2],[4.8,43.8,186.2],[18.8,43.8,186.2]] },
@@ -678,12 +678,12 @@ const DRILLS = [
     { id: "X1", kind: "X", path: [[0,20.5,166.2],[0.7,20.5,166.2],[1.4,16.5,170],[2,13.5,173.5],[2.8,11,175],[3.6,9.5,181],[4.4,13,186.5],[5.2,19,185],[6,26,175],[7.2,38,166],[8.4,50,154],[9.4,55,140],[10.6,54,123],[12,53,108],[13.6,52,92],[15,50,80],[16.4,49,71],[18.8,48,66]] },
     { id: "X2", kind: "X", path: [[0,6.5,165.3],[0.6,6.5,165.3],[1.3,7.2,164.8],[2,7.5,164.8],[3.2,5.5,163.5],[5,7,160],[7,14,152],[9,20,142],[10.6,21,130],[12,20,112],[13.6,20,94],[15,21,80],[16.4,23,69],[18.8,25,63]] },
     { id: "X3", kind: "X", path: [[0,34.5,165.3],[2.4,34.5,165.3],[3.4,41,169],[4.4,50,174.5],[5.2,56,177.5],[6.2,59,174],[7,70,167],[7.6,75,161],[8.4,74,152],[9.4,72,142],[10.6,70,130],[12,69,112],[13.6,67,94],[15,66,80],[16.4,64,69],[18.8,62,63]] },
-    { id: "X4", kind: "X", path: [[0,12,132],[4,12,130],[7,18,116],[9,26,105],[10.6,32,96],[12,32,86],[13.6,31,72],[14.6,29,60],[15.4,25.5,47],[16,22,32],[16.6,24.5,35],[17.2,25.5,36],[18,26,32],[18.8,27,28]] },
-    { id: "X5", kind: "X", path: [[0,54,132],[4,54,130],[7,56,116],[9,55,105],[10.6,54,96],[12,54,86],[13.6,54,72],[14.6,55,60],[15.4,57,49],[16,58,42],[16.6,53,46],[17.2,50,48],[17.8,52,43],[18.8,55,35]] },
+    { id: "X4", kind: "X", path: [[0,12,132],[4,12,130],[7,18,116],[9,26,105],[10.6,32,96],[12,32,86],[13.6,32,71],[14.6,32,57],[15.4,33,44],[16,34,35],[16.6,35,33],[17.2,34.5,32],[17.8,32.5,31.5],[18.8,30,30]] },
+    { id: "X5", kind: "X", path: [[0,54,132],[4,54,130],[7,56,116],[9,55,105],[10.6,54,96],[12,53,86],[13.6,53,71],[14.6,53,57],[15.4,53,44],[16,52,35],[16.6,50.5,37.5],[17.2,51,36],[17.8,55,30],[18.8,56,26.5]] },
     { id: "D1", kind: "D", path: [[0,13.5,180.5],[0.6,13.5,180.5],[1.6,12.5,185.5],[2.4,13,189.5],[3,15,191.5],[3.6,22,193.5],[4.6,27,191],[6,27,183],[7.4,28,172],[8.6,29,160],[9.6,30,150],[10.6,30,138],[12,30,122],[13.6,30,104],[15,30,88],[16.4,30,76],[18.8,30,72]] },
     { id: "D2", kind: "D", path: [[0,37,178.5],[1.2,37,178.5],[2.2,44,181],[3,51,185.5],[3.6,55,190.5],[4.2,56,191.5],[4.8,58.5,189],[5.6,63,183],[6.2,65,179],[7.2,64,173],[8.4,62,162],[9.4,60,150],[10.6,58,136],[12,57,120],[13.6,56,102],[15,56,86],[16.4,56,75],[18.8,56,72]] },
-    { id: "LW", kind: "F", path: [[0,6.5,172.7],[0.6,6.5,172.7],[1.3,7.2,170.5],[2,7.5,169.5],[2.8,12,167],[3.6,17,163],[4.6,21,158],[5.6,23,153],[6.6,23,148],[7.8,21,140],[9.2,18,128],[10.6,16,114],[11.5,14.5,103],[12.6,11,88],[13.6,10,74],[14.6,10.5,59],[15.4,11.5,47],[16,13.5,38],[16.6,18,30],[17,21,25],[17.3,22,23.5],[18.8,22.5,23]] },
-    { id: "RW", kind: "F", path: [[0,34.5,172.7],[1.6,34.5,172.7],[2.6,45,172],[3.6,58,167],[4.6,71,161.5],[5.4,78,158.5],[6,79.5,157],[6.6,80,156.5],[7,80,156],[8,78,146],[9.2,76,132],[10.6,74,116],[11.6,74,102],[12.6,73,88],[13.6,72,74],[14.6,71,60],[15.4,69.5,48],[16.2,67,37],[16.9,64.5,28],[17.4,63,24],[17.8,63,23],[18.8,62,22]] },
+    { id: "LW", kind: "F", path: [[0,6.5,172.7],[0.6,6.5,172.7],[1.3,7.2,170.5],[2,7.5,169.5],[2.8,12,167],[3.6,17,163],[4.6,21,158],[5.6,23,153],[6.6,23,148],[7.8,21,140],[9.2,18,128],[10.6,16,114],[11.5,14.5,103],[12.6,11,88],[13.6,10,74],[14.6,11,59],[15.4,14,45],[16,18,34],[16.6,19.5,30.5],[17.3,20,29],[18.8,20.5,28]] },
+    { id: "RW", kind: "F", path: [[0,34.5,172.7],[1.6,34.5,172.7],[2.6,45,172],[3.6,58,167],[4.6,71,161.5],[5.4,78,158.5],[6,79.5,157],[6.6,80,156.5],[7,80,156],[8,78,146],[9.2,76,132],[10.6,74,116],[11.6,74,102],[12.6,73,88],[13.6,72,74],[14.6,71,60],[15.4,69,48],[16,67,40],[16.6,65.5,34],[17.2,63,27],[17.6,61.5,23.5],[17.9,61,22.5],[18.8,60.5,22]] },
     { id: "C", kind: "F", path: [[0,20.5,171.8],[0.6,20.5,171.8],[1.3,13,175.5],[2,7,178.5],[2.6,11,181],[3.2,18,180.5],[4.4,29,178],[5.4,42,174.5],[6.2,52,169],[7,60,162],[7.6,64.5,155],[8.4,62,144],[9.4,56,130],[10.6,50,114],[11.6,48,104],[12.6,46,92],[13.6,44.5,80],[14.6,44,69],[15.4,44,62],[16,44,59],[16.6,44,57],[17.6,43.5,54],[18.8,43,52]] }
   ],
   puck: [
@@ -705,7 +705,7 @@ const DRILLS = [
     { t0: 10.4, t1: 12.2, x: 42.5, y: 76, text: "3-ON-2: ATTACK IT" },
     { t0: 16.55, t1: 17.9, x: 20, y: 50, text: "ONE TOUCH", flash: true }
   ],
-  say: "This is the first goal. Loose puck off a draw in our end, our centre picks it up, and he’s on his own. So he lugs it up the wall and it dies at the red line. Nothing wrong with his effort. The problem is the other four. Here’s the rule: when one of us gets a loose puck, the nearest man gets below him, and the first pass goes back, not up. Then we break out: D-to-D, wall, middle, and we come out together. Now it’s a three-on-two and we attack it. Centre, move it wide to the left winger early. Wingers, hit their line together. Left wing, take it wide and deep and pull their D with you, then put it back up to the centre in the high slot. That makes both their D look at the middle. While they’re looking, both wingers sink in below the hashmarks. Centre, one touch straight back to the left wing. Left wing, don’t stop it: one touch across to the right wing. One-timer.",
+  say: "This is the first goal. Loose puck off a draw in our end, our centre picks it up, and he’s on his own. So he lugs it up the wall and it dies at the red line. Nothing wrong with his effort. The problem is the other four. Here’s the rule: when one of us gets a loose puck, the nearest man gets below him, and the first pass goes back, not up. Then we break out: D-to-D, wall, middle, and we come out together. Now it’s a three-on-two and we attack it. Centre, move it wide to the left winger early. Wingers, hit their line together. Their D will back up through the middle. Left wing, take it in to the dot and put it back up to the centre. Now hold the triangle: centre high, a winger at each dot. Their D have to guess. Centre, one touch straight back to the left wing. Right wing, the second that puck goes up top you go to the back door, so you’re past your man before he figures it out. Left wing, don’t stop it: one touch across. One-timer.",
   rep: [
     "Five of ours against three forecheckers and two D. Coach drops the puck and bats it to the boards so it’s a scramble, not a clean win.",
     "Break out as five, then play the 3-on-2 at the other end: wide to LW, back up to C, one touch back to LW, one touch across to RW, one-timer.",
@@ -714,8 +714,8 @@ const DRILLS = [
   cues: [
     "Nearest man gets below the puck. The first pass off a loose puck goes back, not up.",
     "Wingers cross their blue line together. C is a step behind as the high man.",
-    "LW: take it deep enough that their D has to come with you before you put it back up top.",
-    "Both wingers: when the puck goes up to C, sink in below the hashmarks, level with each other. Sticks on the ice.",
+    "LW: take it in to the dot, put it up top, and stay there. The pass is coming straight back.",
+    "RW: when the puck goes up to C, go to the back door. Be past their D before he figures it out. Stick on the ice.",
     "The last two passes are one touch. Stop the puck and their D recover."
   ],
   pros: [

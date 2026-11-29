@@ -654,46 +654,69 @@ const DRILLS = [
   ]
 },
 {
-  id: "fix-2", fix: true, name: "Up the Wall, Bump to the Middle", short: "Glass-and-out", tag: "Game fix 2 · the first goal against",
-  purpose: "A glass-and-out gave the puck straight back and it was in our net seconds later.",
-  clip: { s: 5250, e: 5276,
-    what: "We try to go off the glass and out. Their D keeps it, they come straight back in, and score. 1–0.",
-    watch: ["Count it: about 12 seconds from the glass-out to the goal.", "Look at where our forwards are when the puck goes up the glass.", "Glass-and-out is a change of possession, not a breakout."] },
-  view: { x0: 0, x1: 85, y1: 92 }, T: 7.5,
+  id: "fix-2", fix: true, name: "Loose Puck: Come Out as Five", short: "Loose puck off a draw", tag: "Game fix 2 · the first goal against",
+  purpose: "A loose puck off a draw in our end, one man carrying it out alone, and it was in our net less than 20 seconds later.",
+  clip: { s: 5248, e: 5277,
+    what: "Faceoff in our end. The puck comes loose off the draw and our centre gets it on the wall. He has to carry it up the boards by himself, and it dies at the red line in front of the benches. They come straight back and score. 1–0, less than 20 seconds after the draw.",
+    watch: ["When our centre picks it up, who can he pass to inside ten feet?", "How spread out are our five by the time the puck gets to the red line?", "When it turns over, how many of ours are caught above the puck?"] },
+  view: { x0: 0, x1: 85, y1: 128 }, T: 17,
   steps: [
-    { t1: 2.2, text: "D1 has it in the corner with a forechecker on him. Their D is sitting at the blue line waiting for the glass-out. LW comes back down the wall to the hashmarks so he’s a real target. C comes low." },
-    { t1: 3.0, text: "D1 puts it on LW’s tape, hard and flat along the wall. Their D pinches down on LW." },
-    { t1: 4.2, text: "LW doesn’t hold it. One touch, straight to C underneath him." },
-    { t1: 7.5, text: "C is already moving. He’s out through the middle with the puck, their D is caught pinching, and RW is going with him." }
+    { t1: 2.0, text: "The draw is a scramble and the puck squirts to the boards, same as the game. C gets it. LW boxes out his man. D1 does not chase it: he drops below the puck and calls for it." },
+    { t1: 3.6, text: "C does not turn up the wall into pressure. He bumps it back to D1. Possession first. Now we have the puck and a second to look." },
+    { t1: 6.2, text: "D1 goes D-to-D behind the net, away from their forecheck. Everybody resets: RW to the far wall, C swings low under the puck, LW comes across to the middle." },
+    { t1: 8.0, text: "D2 puts it on RW’s tape at the hashmarks. One touch to C, who is coming underneath with speed." },
+    { t1: 10.6, text: "Out as five. C in the middle, a winger on each side, both D right behind. Nobody is more than a short pass from the puck." },
+    { t1: 13.3, text: "Red line. Their D stand up and the backchecker is on C. In the game we carried it into this alone. Instead C turns back and gives it to D1. Wingers get to the walls. D1 goes across to D2." },
+    { t1: 17, text: "C swings back under the puck at full speed. D2 hits him, C moves it wide to LW, and we cross their line with the puck and all five together." }
   ],
   actors: [
-    { id: "G", kind: "G", path: [[0,40.8,13.6],[7.5,40.8,13.6]] },
-    { id: "X1", kind: "X", path: [[0,24,30],[1.0,17.5,24],[2.0,14.5,21.5],[3.0,13.5,23],[7.5,20,40]] },
-    { id: "X2", kind: "X", path: [[0,36,34],[2,32,29],[4,30,34],[7.5,34,52]] },
-    { id: "X3", kind: "X", path: [[0,7,71],[2.0,7,69],[2.8,6.5,58],[3.4,5.5,50],[4.2,5,47],[7.5,10,52]] },
-    { id: "D1", kind: "D", path: [[0,11,13],[1.0,10,15],[2.0,9.5,18],[3.2,12,18],[7.5,30,20]] },
-    { id: "D2", kind: "D", path: [[0,38,20],[7.5,38,22]] },
-    { id: "LW", kind: "F", path: [[0,5,57],[1.2,4.6,48],[2.2,4.6,40.5],[3.0,4.8,39],[4.0,10,41],[5.5,17,56],[7.5,22,80]] },
-    { id: "RW", kind: "F", path: [[0,62,40],[2,60,44],[3.4,58,52],[5,54,66],[7.5,52,88]] },
-    { id: "C", kind: "F", path: [[0,40,27],[1.0,31,24.5],[2.0,22.5,27],[2.8,17.5,34],[3.4,17,41.5],[4.2,20.5,52],[5.2,27,64],[6.3,32.5,75],[7.5,36,86]] }
+    { id: "G", kind: "G", path: [[0,41.5,13.8],[3.6,41.5,13.8],[4.8,43.8,13.8],[17,43.8,13.8]] },
+    { id: "X1", kind: "X", path: [[0,20.5,33.8],[0.7,20.5,33.8],[1.4,16.5,30],[2.0,13.5,26.5],[2.8,11,25],[3.6,9.5,19],[4.4,13,13.5],[5.2,19,15],[6.0,26,25],[7.2,38,34],[8.4,50,46],[9.4,55,60],[10.6,54,77],[11.4,53,86],[12.2,52,93],[13.4,53,96],[15,51,100],[17,49,110]] },
+    { id: "X2", kind: "X", path: [[0,6.5,34.7],[0.6,6.5,34.7],[1.3,7.2,35.2],[2.0,7.5,35.2],[3.2,5.5,36.5],[5,7,40],[7,14,48],[9,20,54],[11,24,56],[13,26,58],[17,28,68]] },
+    { id: "X3", kind: "X", path: [[0,34.5,34.7],[2.4,34.5,34.7],[3.4,41,31],[4.4,50,25.5],[5.2,56,22.5],[6.2,59,26],[7.0,70,33],[7.6,75,39],[8.4,74,46],[10,70,56],[12,68,64],[14,68,70],[17,66,84]] },
+    { id: "X4", kind: "X", path: [[0,12,68],[4,12,70],[7,18,84],[9,24,94],[11,30,99],[13,30,100],[15.2,37,108],[16.2,36,114],[17,34,121]] },
+    { id: "X5", kind: "X", path: [[0,54,68],[4,54,70],[7,57,84],[9,60,94],[11,61,98],[13,61,99],[15.5,60,103],[17,58,114]] },
+    { id: "D1", kind: "D", path: [[0,13.5,19.5],[0.6,13.5,19.5],[1.6,12.5,14.5],[2.4,13,10.5],[3.0,15,8.5],[3.6,22,6.5],[4.6,27,9],[6,27,17],[7.4,28,28],[8.6,29,40],[9.6,30,50],[10.6,30,62],[11.5,29,67],[12.2,29,70],[13.4,28,74],[15,28,84],[17,29,98]] },
+    { id: "D2", kind: "D", path: [[0,37,21.5],[1.2,37,21.5],[2.2,44,19],[3.0,51,14.5],[3.6,55,9.5],[4.2,56,8.5],[4.8,58.5,11],[5.6,63,17],[6.2,65,21],[7.2,64,27],[8.4,62,38],[9.4,60,50],[10.6,58,64],[11.6,58,68],[12.6,57,71],[13.3,57,72],[14.2,57,78],[17,56,100]] },
+    { id: "LW", kind: "F", path: [[0,6.5,27.3],[0.6,6.5,27.3],[1.3,7.2,29.5],[2.0,7.5,30.5],[2.8,12,33],[3.6,17,37],[4.6,21,42],[5.6,23,47],[6.6,23,52],[7.8,21,60],[9.2,18,72],[10.6,16,86],[11.4,13,91],[12.4,9,93],[13.4,7,93],[14.4,7.5,96],[15.4,9.5,104],[16.2,11,113],[17,12,123]] },
+    { id: "RW", kind: "F", path: [[0,34.5,27.3],[1.6,34.5,27.3],[2.6,45,28],[3.6,58,33],[4.6,71,38.5],[5.4,78,41.5],[6.0,79.5,43],[6.6,80,43.5],[7.0,80,44],[8.0,78,54],[9.2,76,68],[10.6,74,84],[11.4,76,90],[12.4,78,93],[13.4,79,94],[15,78,102],[17,75,122]] },
+    { id: "C", kind: "F", path: [[0,20.5,28.2],[0.6,20.5,28.2],[1.3,13,24.5],[2.0,7,21.5],[2.6,11,19],[3.2,18,19.5],[4.4,29,22],[5.4,42,25.5],[6.2,52,31],[7.0,60,38],[7.6,64.5,45],[8.4,62,56],[9.4,56,70],[10.6,50,86],[11.2,47,91],[11.8,42,91.5],[12.4,38,87],[12.9,37,81],[13.4,39,77],[13.9,41.5,80],[14.6,42,88],[15.4,42,98],[16.2,42,110],[17,43,121]] }
   ],
   puck: [
-    { t: 0, carry: "D1" },
-    { t: 2.2, to: "LW", dur: 0.55, kind: "pass" },
-    { t: 3.0, to: "C", dur: 0.4, kind: "pass" }
+    { t: 0, at: [20.5, 31] },
+    { t: 0.4, to: [5.2, 21.5], dur: 0.8, kind: "pass" },
+    { t: 2.0, carry: "C" },
+    { t: 2.5, to: "D1", dur: 0.45, kind: "pass" },
+    { t: 3.6, to: "D2", via: [40, 2.6], dur: 0.65, kind: "pass" },
+    { t: 6.2, to: "RW", dur: 0.55, kind: "pass" },
+    { t: 7.0, to: "C", dur: 0.45, kind: "pass" },
+    { t: 11.0, to: "D1", dur: 0.5, kind: "pass" },
+    { t: 12.0, to: "D2", dur: 0.6, kind: "pass" },
+    { t: 13.3, to: "C", dur: 0.5, kind: "pass" },
+    { t: 15.2, to: "LW", dur: 0.5, kind: "pass" }
   ],
-  callouts: [{ t0: 2.9, t1: 3.7, x: 34, y: 44, text: "ONE TOUCH", flash: true }],
-  say: "Glass-and-out is not a breakout. It gives them the puck, and that’s how the first goal went in. Their D was standing at the line waiting for it. So we use that. Winger, come back down to the hashmarks and give your D a target. D, put it on his tape. Winger, one touch to the centre underneath you. Their D pinched on the winger, so now he’s caught and we’re gone the other way.",
+  callouts: [
+    { t0: 2.0, t1: 3.4, x: 52, y: 46, text: "BACK TO D1", flash: true },
+    { t0: 10.6, t1: 12.6, x: 42.5, y: 113, text: "LANE CLOSED: BACK TO THE D", flash: true },
+    { t0: 15.8, t1: 17, x: 52, y: 56, text: "ALL FIVE, WITH THE PUCK" }
+  ],
+  say: "This is the first goal. Loose puck off a draw in our end, our centre picks it up, and he’s on his own. So he lugs it up the wall and it dies at the red line. Nothing wrong with his effort. The problem is the other four. Here’s the rule: when one of us gets a loose puck, the nearest man gets below him, and the first pass goes back, not up. Then we break out the way we always do: D-to-D, wall, middle. We come out together, close enough for short passes. And if it’s not there at the red line, we go back to our D and come again. We don’t give it away.",
   rep: [
-    "D in the corner with a puck, winger on the hashmarks, centre starts at the net. One forechecker on the D.",
-    "D to the winger, one touch to the centre, centre skates it over the blue line.",
-    "Once it’s clean, add a D pinching on the winger. Both sides. Any puck off the glass, the rep doesn’t count."
+    "This is the standard breakout, regroup, attack drill, started from a loose puck to match the game. Five of ours against three forecheckers. Coach drops the puck and bats it to the boards so it’s a scramble, not a clean win.",
+    "Break out as five. At the red line the coach blows the whistle: turn back, give it to your D, D-to-D, and come again. Finish with a shot at the far end.",
+    "Score it: over our blue line with the puck and all five within a zone of it is a point. A turnover or an icing is a point for the forecheckers. Each line goes twice in a row."
   ],
   cues: [
-    "LW: the hashmarks, not the blue line. If you’re at the blue line, the pass is 60 feet and their D eats it.",
-    "The bump is one touch. If you stop it, you’re getting hit.",
-    "C: be moving before the puck gets to the winger, and stay below him.",
-    "D1: if the winger is covered, the next look is behind the net to D2. Glass is last."
+    "Nearest man gets below the puck. The first pass off a loose puck goes back, not up.",
+    "C: you set the breakout. Low and slow under the puck, then go.",
+    "D: talk. One word every time: ‘back’, ‘over’, ‘wall’.",
+    "Wingers: come back to the hashmarks for it. Don’t wait at the blue line.",
+    "If it’s not there, go back to your D. A regroup keeps the puck. A forced play gives it away."
+  ],
+  pros: [
+    "Dan Bylsma, former Penguins head coach (NHL.com): teams break out on structure, not on one player, and the puck has to keep moving.",
+    "Phil Housley, Hall of Fame defenceman and former Sabres head coach (NHL.com): the low forward, usually the centre, sets the breakout, and the D need to hear commands.",
+    "Housley’s test for a clean breakout: you reach the neutral zone with possession."
   ]
 },
 {
@@ -981,6 +1004,9 @@ if (typeof document !== "undefined") (function () {
   const RINK =
     '<path class="ice" d="M0,1300 L0,280 A280,280 0 0 1 280,0 L570,0 A280,280 0 0 1 850,280 L850,1300 Z"/>' +
     '<rect class="l-blue" x="0" y="745" width="850" height="10"/>' +
+    '<rect class="dot" x="0" y="995" width="850" height="10"/>' +
+    '<rect class="l-blue" x="0" y="1245" width="850" height="10"/>' +
+    '<circle class="dot" cx="205" cy="1200" r="10"/><circle class="dot" cx="645" cy="1200" r="10"/>' +
     '<line class="l-red" x1="57.5" y1="110" x2="792.5" y2="110" stroke-width="2.6"/>' +
     [205, 645].map(cx =>
       '<circle class="l-red" cx="' + cx + '" cy="310" r="150" stroke-width="2.2"/>' +
@@ -1191,7 +1217,7 @@ if (typeof document !== "undefined") (function () {
         '<section><h3>The fix, step by step</h3><ol class="seq">' + d.steps.map((s, i) =>
           '<li><button type="button" data-step="' + i + '"><span class="sn">' + (i + 1) + "</span><span>" + esc(s.text) + "</span></button></li>").join("") + "</ol></section>" +
         list("Run it at practice", d.rep) +
-        '<details class="more"><summary>Coaching points</summary><div class="cols">' + list("Cues", d.cues) + "</div></details>";
+        '<details class="more"><summary>Coaching points</summary><div class="cols">' + list("Cues", d.cues) + (d.pros ? list("What the pros say", d.pros) : "") + "</div></details>";
       return;
     }
     notesEl.innerHTML =
